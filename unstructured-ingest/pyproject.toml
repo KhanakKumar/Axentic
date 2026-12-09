@@ -1,0 +1,134 @@
+[project]
+name = "unstructured_ingest"
+description = "Local ETL data pipeline to get data RAG ready"
+requires-python = ">=3.11, <3.14"
+authors = [{name = "Unstructured Technologies", email = "devops@unstructuredai.io"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+readme = "README.md"
+license = "Apache-2.0"
+dynamic = ["version"]
+dependencies = [
+    "python-dateutil",
+    # Pydantic generic Secret only introduced in 2.7
+    "pydantic>=2.7",
+    "tqdm",
+    "click",
+    "opentelemetry-sdk",
+    "certifi>=2026.1.4",
+    # Streaming JSON parser used to read large element files in bounded memory
+    # (see UploadStager.process_whole / data_prep.json_stream).
+    "ijson>=3.2.0",
+]
+
+[project.optional-dependencies]
+# Google Drive is the only supported external source. Local output is built in.
+google-drive = ["google-api-python-client", "tenacity"]
+
+# Supported local partitioners for files exported from Google Drive.
+doc = ["unstructured[doc]"]
+docx = ["unstructured[docx]"]
+pdf = ["unstructured[pdf]"]
+[tool.hatch.version]
+path = "unstructured_ingest/__version__.py"
+
+[dependency-groups]
+release = [
+    "twine",
+    "wheel",
+    "build",
+]
+lint = [
+    "ruff",
+]
+test = [
+    "pytest",
+    "pytest-cov",
+    "pytest-mock",
+    "pytest-check",
+    "pytest-asyncio",
+    "pytest-tagging",
+    "pytest-json-report",
+    "pytest-timeout",
+    "pytest-xdist",
+    "faker",
+    "docker",
+    "universal_pathlib",
+    "deepdiff",
+    "beautifulsoup4",
+    "pandas",
+    "google-api-python-client",
+    "tenacity",
+]
+
+[project.scripts]
+unstructured-ingest = "unstructured_ingest.main:main"
+
+[build-system]
+# Upper bound guards against a backend release silently changing the emitted
+# Metadata-Version: hatchling 1.32.0 moved to 2.5, which older packaging/twine
+# (and other downstream metadata readers) reject. Stay on 2.4 until that has
+# had time to propagate.
+requires = ["hatchling>=1.27,<1.32"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+# clarifai 12.x pins ruff==0.11.4, psutil==7.0.0, and uv==0.7.12 as hard
+# runtime deps; override to allow latest versions in our lockfile.
+# uv < 0.10 has multiple CVEs — force latest.
+# pykx 2.3.0 declares requires-python>=3.7 but only ships cp311 wheels;
+# force >=2.4.0 which is the first version with cp312 wheels.
+# aiobotocore 2.x requires wrapt<2.0 which conflicts with unstructured>=0.20
+# (wrapt>=2.1.1); aiobotocore 3.x widens to wrapt<3.0. aioboto3 15.5.0
+# exact-pins aiobotocore==2.25.1 but no newer aioboto3 exists yet.
+override-dependencies = [
+    "ruff>=0.15.0",
+    "psutil>=7.0.0",
+    "uv>=0.10.0",
+    "pykx>=2.4.0",
+    "aiobotocore>=3.0.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    # pycodestyle
+    "E",
+    # Pyflakes
+    "F",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning:pyiceberg.*",
+    "ignore::pydantic.warnings.PydanticDeprecatedSince212:pyiceberg.*",
+    "ignore:Default value.*is not JSON serializable:pydantic.json_schema.PydanticJsonSchemaWarning",
+]
+
+[tool.coverage.report]
+# TODO: Update as this improves
+fail_under = 0
+
+[tool.hatch.build.targets.wheel]
+packages = ["/unstructured_ingest"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["/unstructured_ingest"]
