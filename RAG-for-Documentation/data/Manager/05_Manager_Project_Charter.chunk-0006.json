@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "2300df3f3f416cf465d46d35c5826df4",
+  "text": "9. Resources and tools\n\nResource Detail People Three team members and the project guide Compute A GPU environment for LoRA or QLoRA training and local inference (model, memory and count to be confirmed) Data A Google Drive folder with PDF and DOCX documents and a read-only service account Software Open source: Python, Unstructured, LLaMA-Factory or Unsloth, Hugging Face Transformers and PEFT, bitsandbytes, vLLM or Ollama, SQLite External services Frontier-model API access for benchmarking only, using sanitized or synthetic data Budget Not stated in the source documents\n\n10. Assumptions, constraints and top risks\n\nÂ¢ Assumed available: a Drive folder of PDF and DOCX documents with a read-only service account; a GPU environment for LORA or QLORA and local inference; permission to use the documents (licensing checked).\n\n* Constraints: open-weight model licences and hardware limits; frontier benchmarking uses only sanitized or synthetic data and may be limited by cost or usage caps; effort figures are planning estimates for an academic prototype.\n\n* Top risks: poor-quality training examples, failure to outperform frontier baselines, weak or contaminated evaluation data, and limited GPU resources. See the Risk Register for mitigations.\n\n11. Approval\n\nName Role Signature Date Dr. Kalyani Waghmare Project guide Khanak Kumar / Manshri Atkar / Atharva Joshi Project team\n\nAxentic Labs | Sovereign AI | Project Charter\n\nPage 3",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "1evnejaspIubR0ooFeVAHFDA8k6xnngKn",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.546",
+      "date_modified": "1794495215.51",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "05_Manager_Project_Charter.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 3,
+    "orig_elements": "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"
+  }
+}

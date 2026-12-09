@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "c6cd9751a14d50e185a52bd8c53374e8",
+  "text": "Figure 2: Seven-stage pipeline with key open-source technologies (TDD v3, Section 4)\n\nStage Responsibility Key technology 1 Data source Google Drive via service account, drive.readonly scope; folders listed in Google Drive API source.yaml 2 Ingestion Index files, download only changed files, detect changes, apply trigger unstructured-ingest, Python policy 3 Processing Partition into typed elements, structure-aware chunking, deduplication Unstructured, PyMuPDF, Tesseract 4 Preparation Generate training examples with a local model, validate, split, version vLLM or Ollama, Distilabel 5 Model One open-weight model, set manually in models.yaml (automatic Llama 3, Qwen, Mistral (examples) selection selection is future scope) 6 Training Auto-generated training config; LoRA or QLoRA fine-tuning; save LLaMA-Factory or Unsloth, adapter or merged model Transformers, PEFT, bitsandbytes 7 Evaluation Automatic metrics, LLM-as-a-judge, safety checks, frontier benchmark; ROUGE, BERTScore, vLLM or local serving Ollama",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1On4lj9nLgwt8NhvH2Ld1-z63mzLLieFk",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497221.711",
+      "date_modified": "1794495215.443",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "01_Developer_Architecture_Document_HLD.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 2,
+    "orig_elements": "eJztVk1v2zgQ/SsDnVrAkvUtK7nUW8dtEKdJExd7iAuBkiiZsUSqEmXHDfrfd0jZaQJkgb3sLrDbk60h5+PNGz7y7tGgFa0plwnLjRMw3MxxSJjbdBI4YRgX1J+kXkCcLA2KSeG4xgiMmkqSE0lw/6ORCdHmjBNJO/1dkb3oZbKmrFxLtPh27KHPwbxjuVyj1Z3EPlobwbhUfnd3mMyyR+AErm05X0fw0xA6lq8Mruu4lvO6RTuhyej2naS1QnLNHmh125CMGj9wQRWcdKJv8VvVid80yVqKPxq4E8W+H0cY0oocxxg8aFKLnBXs+ZbAdQLL9z21paFtzbqOCd4lh47cPRoYNNc5ylb0jYanSus72ia0JqzSJmOzJpxsNn1NWs+27XelWrIyUavI2jzssIOXSz3vZNtnsm9pbmLbpem8Iw9IIcv0p8VIbZWYbMsySrJM9Fxq32MRQ3o7jh3X9YLQRTBhOHE8J1ThHRe76dph5AVBGIeeGwWD3Y/iIIyiwPM9J4jtiR0Hxtcf2NtHo29Us/5fmHM8OH8N85/AelnaqyVgKrWrpRkesqQSGZGiHca3ZVt6OLNOeuFdfTM3zbf3vy9nU/oxDcTiasNvPpPw03x+PldQClY97b/ifnUf80W5k5NP6+1Hd5E75vfQq78vFozON/rAbLEyHGzlEA0nCOFmEk1JVpGuS5pWpLhqW1ivNzmmyBlWi1XuleP7k9Xqi4K4Wl3oBsCFasZqZWUkW9PV6jmvqxXjJXK5WuVixytB0FIKUaqgCu1qNaNbWgk8dEdAnNSKAcN2kqe1ZNpma6ZKxaDJTGS9lrePi5nV5MXRU+4b7UmapmLYVoQ1PiyzLqEPsiXZQRmwQGpoCeNlT0o68EV5qRnEVsgXKoEshqbjmI67dO0T1zvxAi0V6Jnwvk6pItBVDZWYRnnMWYmlgnsCtwiCm53EvdCwhlaMU9gxuYYN3QOiw0UtYYD41lxUomS0gzfL2Qy2KLO3A0Hgv1UpjxiH+O9Jo9YMPbwvRb+wM6KmLsjTPCNOFKQFTe0oTh2nIF7u/22i79qeFSn9jkNrohV9MLiBH1mBNoQxDthrloPTL9H/Jfq/RP+fF/3Yjlz/PyT6tdLnhmihQghjjWD8HMD4GLYbX7fiHnN14+kwjjA9h+eoxi9Gd0A4frpUEp0M2yNJWlHTNV3rvin/lavnVl81N7RrUM1Yyiom93CBd83T/bIHB2aocnC4eD5ocmCmyIEtQ/tw/uBwAEegebOUHgpe7aHLkKBTKESVY0ehYqjVOTD+MtL0+vyQwdqTugIXznXX1G12znP6AIrADqMfxgR08Az5KTHccVFP68GK34poxNKysqQtvELKCK73co05GoETsQcPkNqMorrzEq5JK5muAC8sAWp6cjjcnBj8KZhJdgTv72zd8w36qTLy/mnC4MuztCrfZX89m49giVmoohp8TEob0g7bP1COZolXfEsYV3XQB1I3iG94CRBQklABEk+rEWxJxZQOYz2YEgEdjjBsF4tLEC1cVRWpyQhm2HhWkZRWEMClcoYrfF3oR8VOX9zHkB3Fv4T3pMLmIVHa3A28vCG9FDVRM79QcQHv+c87ykdwifFbrOvNsdy3GKg6PEh+/mMdFL3qxTAYbyGE5RHoFGOb5QF//rMBmeAFK09hIW6mCtJn/afAx5Epe7XjFDqCQ7RYkMupOSdaitRGbH0l5BoHIcfXD44A2mraqonRoFRq3hWiRSMyen02X44gZbIjPE/3eMdABGfY4X6gZvqEHV9DLcvQBZtsks4k5n2fl4oEUqDM4CzQbIPLRStQHzBxSnm2VlfCKdxcfflwNoLfzm6Wtyjx6HSkaiBWHyhEPRD3/CG3VHph/Pj6B67PFIo="
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "58037988ea06dc49d8bac4152ff7d85d",
+  "text": "2. Test levels\n\nLevel Focus Examples Unit Single functions and Chunking rules (tables kept atomic, header repeated on split), SHA-256 and modules MinHash deduplication, config schema validation, manifest hashing Integration Stage-to-stage hand-off Index â†’ download â†’ partition â†’ chunk; dataset â†’ tokenization â†’ training; registry and trigger policy System End-to-end run on a New files in Drive â†’ fine-tuned model answering through the API demonstration corpus Model Quality of the fine-tuned Metrics, LLM-as-a-judge, safety probes, frontier benchmark, efficiency evaluation model\n\n3. Acceptance criteria and how each is tested",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "15yY7i8D1jSpkJuaa3-BPUHWBg38RBVb5",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1796850010.502",
+      "date_modified": "1794495215.501",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "04_Developer_Test_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "eJztV21P3DgQ/itWPt1Ju1k776FfSksRXKGlBa46kSryOk7WbGKnsQPsof73G3t3ObjSD6dTW1XHFxbPiz3zzPjx5OLW4y3vuDSlqLwd5M1phKsgJnnGI0YSHuRVngakmld5mOfzxJsgr+OGVtRQsL/1mFJDJSQ1XLt1S1dqNOWCi2ZhQBLhPASfjfhaVGYB0iDLI5D2Skhj/S4uSE58EJGIBH76cYL+FmShj60gTkI/fVTgXEDi6ZU2vLN5nIgb3p72lHHvMyhsuKVW4wBrGyWseckGDj8ubZLmSRZjTLAf48Bbe/CyU5WoxZ1JFOVxQGIwIdak50MntBZK6nKDx8WtB5tW7oxmUGPvkrOhjZoPJe+oaJ3IWy6opMvl2NEhxBg/b6zKZ6qzOzvx2gLHD1Wj1GYYmRkHXk0BdDMlz+kNFFAwt/QF7fwGDrsSjFPG1CiN890GsT4e5zkJgjBOgigKkyQjIXG1JUEc4AAnaRjHSZ6EQRqv5VGax0maxmEUkjjHGc5j7+NnwPbWG3sL1v8r5wquzX/M+WFwXzvMWg2cwSUrW8WoUcO6gQdxxTd3lsxfh28/TZf9p5cfzvZ2+cE8Vkdvl/L9O5q82d8/3LfJ1KK9s49Xf6Qi2yOXp/3yt5HScPri5Pzgw4smzN6/+H0euytzBZFBa1uHcH2HIGFmQFSylmpd9oOagxb7GU7z7QmVgGAhyJX1e7lTFOc2w6J47WBAry0OReEzyha8KO4XtiiEbKCYRVGpa9kqCpJGqcZuapMtij1+xVsFt26bj6SdLYGHo/JOV57BHuVJS6XfV/XW0qx6Z0n7vhWAImQx26iFLvmNGSjbUAEExD3HWLIZacPX5eGycQWDzM0DWoDOSaaETElwFuCdINwJY8cN4FnKsZtzWy9i8TNwjPPwkY0RtTZkbY230Z0J0zq++icrZ3MW8nlSp5wmhGAaBRGeE0wS6GPMaP4NWTnwwZDEONqyshMEJEr80AqCJMgtT38p2Tg98fITLz/x8o/g5Zzg5Gcm5s5yaE8dNUHIMxfx7H7Asz3FRsuTenYyqEtIUM921w2Idg/R/SxmD5p1ndHsjvhLdxjAYei85VOgc/+yb77b8+Akw7+Ywu+/J0cWYbQPSGj06oZ2fcs1OpfCoFNIs+WoHqXrD42orNDLxSiXoEDDaA1/cRlrtOS9QdDGnWATtACu5AMaeO+YGCmJNNTH/DpBpwe70yBO3FaQqNvjWMgDqheo4tV4V8YJYkrWokEaOqqj6Iq2otpoOipFbd/ABbjZWA6l4c3gtOjUADhTo6ba/gMmspqqugabit+gYsSYB8VomcH+JTnatuVjOoDVCLftI0pmoXiG7BuhuXnMwqgll+JP+rUdoDGEhASeAVaNgAZbOWDMIJoGAOwVoLFCp+75Q68gEUiLg8EwSgsqRW/4NbL3QCMh0Z69To8dUwsJiIySO8yh2lTqaz5Y5MwCaK5ZwC9HuyeHUINO2U5fhwz81ENbHDundyOUwKyQqp31vU2POUTM9AQdHR1PqZ7S6eVYNXyCNK3hiiJLKRzU9aDgbkFicy7Zwr4LE8TrWjAB6xXiUONxfbAL88FsY9vssdkmrTCrYh7HOY2B4FmY1FkVVklMsirLSfQNZ5vIxzC4BIT42Xq22QjSzI+cIMqw/cJ8TOKcnmabp9nmabb5EbNNDJD9zLPN9/7oDH20yxi88VQyjtggDDwf1D1WC3WNoIMXSGhkOxuO+PKb9ONf7QJTIw=="
+  }
+}

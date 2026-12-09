@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "0831e95e006a5fa427eb71707bdf7ad3",
+  "text": "2. Risk register\n\nLikelihood and impact for R1 to R6 are the ratings given in the Preliminary Report. R7 to R10 appear in the report's mitigation table, the SRS assumptions or the project notes but were not rated; they are shown as Not rated for the team to score.",
+  "metadata": {
+    "data_source": {
+      "version": "6",
+      "record_locator": {
+        "file_id": "1AOkpAYj3t4XQvH-p-GrfEglWgEUkzugO",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.176",
+      "date_modified": "1796754997.316",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "07_Manager_Risk_Register_and_Status_Brief.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:06:37",
+    "page_number": 1,
+    "orig_elements": "eJztVlFv2zYQ/iuEXvYSayIlUWb20qxr1iFd0jopuiEKBEo6y6wlUaUoJ16Q/74jbQcJ1j0Uw7CH5cngd3fk9x2Pn3x9H0ALHfS2UHVwTAJWAc+kqAVIkYmUlbSKYxGnZZamjM5pcESCDqyspZWYfx9UWpta9dLC6Net3OrJFitQzcoikkQixpo9fKtqu0KUzUWC6KBVb13d9TUVNESI0SQJ6c0ReQQYjcPEAZxh5GvArgSRYNyOFjqn4726g/ZykBUEDxhwdItRTwbXjiWuoagM4I+XTTORJCJjTIQ048GuAopO12qpHlN4liZCZGFMfcoAplPjqHQ/Fvt+XN8HuGntz2iMngYvzlGbRjAFdFK1HgrWK9nL9XrqpImjKHrVuFBY6c7t7OFdRpQ+D039aM1U2clAPcOm2xl9Je/wAlXll6GSXdjgYRtVgawqPfXW1x5I7I6PhKCMxSn2MIk5n9O9JspSFrGIZ3GacsFjlqU7PMFp4FmWxklMUxHNI5EGNw/Y2/tgGlyz/l+aa3w2/1Dzc3J/d5jLMlDhIytaXUmrzW6AjdrA/s3S8iy++DJbD19ef7r66QTelql+d7HuFx8kPz89/eXUiVmq9jH/5GI9nPz+ObbJbx82b2fD7GezfNO0n5o3H9d/TM2FfzIbZIaj7Qr47g2h4MoiVFStHMdiMLrEaBTOE8aywxG1QrbIcusKXx/n+UcnMc/PfB/ImWtEnoeVrFaQ509vNs9V3+Bt5nmtb/tWS0QarRu3qVOb57/iFg2Yg5xedu4Ggigr9pFiocZ1sYBGoQ+YQvZ1cWmlncbiR6NgGQ718lBst4MvlsPQKuwr6vp+H1ZjAXfWyGpvDsgQAu9hfTPhMbsLg77xV4i9sM+MAmeJzyibReIqio4jfhxn3i2wsuinrgR3g9R11OIxviIkjjgxe+Iu/cDvStnWe9hfnFpEOMUJn2cliyQvZZZWacXjeSlkyjj7V51aOB9G200OTu2AhNFw7gDGRRJmX0V2RS9e/eLVL179X3i1YILTF6/+Nq/2iPmGP8lPzf2dWkOrVlrXBDUS1aHRWbLUhiwosZosOMG9iV0BMSitb0bSYAd7onoPvjdY3qFvmy1ZwKCNxa9F5itpRLAlIM0h1/j4dyPplFWNbxSxsmzhyIcvF5cEp2HqBhcZCXJwMA7HZ5wD0mt8oKScLLkFZIRLxwjqH1zW1rMcV3jduAc5PwS9EreLBdk5ViPOP4RPP2Hn0jhlG7hyLXm4+RP0/eH1"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "type": "CompositeElement",
+  "element_id": "a60f012ee6869fd54dcd86229680a2ef",
+  "text": "| | biging file_size | g T baseline_for evaluated_by | float| split_ratio | | oy | sha256_hash | *e int | record_count str__ | status CLEANED_RECORD } int | random_seed str record_id (PK cueckpot evaluated_on T i Ge _||ceemierit) _||tas) str | checkpoint_id | PK R 2 Â® 8 str | content_hash str training_id FK EVALUATION_RESULT MODEL_ADAPTER str | language str | checkpoint_path | str evaluation_id PK str adapter_id PK str cleaning_status lim leeenes | | [str | training id a str training_id | FK | datetime created_at str model_id FK | str adapter_path generates str split_id | FK int lora_rank | 8 8 â€˜str metric_name | | float lora_alpha | TRAINING_EXAMPLE float metric_value str adapter_config str | example_id PK str | resource_metrics | str example_id PK str record_id | FK groups str split_id | FK | str | instruction â€˜str | input_text P| str output_text a",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1tBNovXCpW_otKxYOlwBDX_45BnpycTgs",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497220.79",
+      "date_modified": "1794495215.472",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "02_Developer_Backend_Technical_Design_Document.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 3,
+    "orig_elements": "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",
+    "is_continuation": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "5f3ed790852422c4376be40417bfaad6",
+  "text": "4. Schedule\n\nSOVEREIGN AI â€” Project Timeline (December 2026-April 2027) Requirements & literature review fi System design & architecture 7 PF Data ingestion & preprocessing 7 a | Dataset validation & versioning 7 COU LoRA / QLORA fine-tuning pipeline 7 COO Model evaluation & benchmarking 7 ee | Integration, testing & optimization 4 Results analysis & documentation 4 [ Final report, presentation & demo 4 7 u t Dec 2026 Jan 2027 Feb 2027 Mar 2027 Apr 2027 May 2027 Project duration Work packages\n\nFigure 1: Indicative project timeline, December 2026 to April 2027 (Preliminary Report, Figure 3.1)\n\nPhase (from the chart) Approximate window Requirements and literature review December 2026 System design and architecture December 2026 to early January 2027 Data ingestion and preprocessing Mid-December 2026 to January 2027 Dataset validation and versioning January to early February 2027 LoRA/QLoRA fine-tuning pipeline Late January to March 2027 Model evaluation and benchmarking Late February to March 2027 Integration, testing and optimization Late March to mid-April 2027 Results analysis and documentation April 2027 Final report, presentation and demo Late April to early May 2027",
+  "metadata": {
+    "data_source": {
+      "version": "5",
+      "record_locator": {
+        "file_id": "1ZzfK9sRCVLBhxjElR-18dz-e7vZ-Z1j4",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.586",
+      "date_modified": "1796754785.611",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "06_Manager_Project_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:03:05",
+    "page_number": 2,
+    "orig_elements": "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"
+  }
+}

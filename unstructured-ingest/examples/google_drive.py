@@ -47,6 +47,7 @@ if __name__ == "__main__":
         ),
         indexer_config=GoogleDriveIndexerConfig(
             recursive=True,
+            state_file=base_path.resolve() / "page_token.json",
         ),
         downloader_config=GoogleDriveDownloaderConfig(),
         partitioner_config=PartitionerConfig(

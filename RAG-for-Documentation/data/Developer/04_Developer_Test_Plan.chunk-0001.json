@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "200cd8c26e5ea6f8ec4aa6d7648764f4",
+  "text": "DEVELOPER DOCUMENT\n\nTest Plan and Acceptance Criteria\n\nHow the pipeline, API and fine-tuned model are verified\n\nProject: Sovereign AI, secure enterprise LLM fine-tuning (SovereignGuard PoC) | Version 1.0 | 12 Nov 2026 Derived from: SovereignGuard Technical Design Document v3 and the Sovereign AI Preliminary Project Report (05.10.2026)\n\n1. Objective and scope\n\nThis plan describes how the Phase 1 pipeline and the fine-tuned model are verified. It covers the data pipeline, the training workflow, the API and access control, and model quality. The Preliminary Report states that improvements are to be claimed only where experimental results support them, so model evaluation is treated as testing here.\n\nIn scope: Google Drive ingestion (PDF and DOCX), processing, dataset preparation and versioning, LoRA or QLoRA training, evaluation, local serving, audit and lineage.\n\nÂ¢ Out of scope: other connectors and file types, Ul or dashboard testing, multi-tenancy, distributed training, production-scale load testing.",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "15yY7i8D1jSpkJuaa3-BPUHWBg38RBVb5",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1796850010.502",
+      "date_modified": "1794495215.501",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "04_Developer_Test_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

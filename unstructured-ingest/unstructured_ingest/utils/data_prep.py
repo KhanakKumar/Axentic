@@ -211,7 +211,7 @@ def write_data_streaming(path: Path, data: Iterable[dict], indent: Optional[int]
 
 
 def get_json_data(path: Path) -> list[dict]:
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         # Attempt by prefix
         if path.suffix == ".json":
             return json.load(f)

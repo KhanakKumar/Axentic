@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "3ba0476fd2b54728fd3b741624eb0415",
+  "text": "DEVELOPER DOCUMENT\n\nBackend Technical Design Document\n\nIngestion, orchestration, processing, training, evaluation, serving and the data model\n\nProject: Sovereign AI, secure enterprise LLM fine-tuning (SovereignGuard PoC) | Version 1.0 | 12 Nov 2026 Derived from: SovereignGuard Technical Design Document v3 and the Sovereign AI Preliminary Project Report (05.10.2026)\n\n1. Scope and responsibilities\n\nThe backend owns everything that happens between the Google Drive folder and the served model: ingestion, orchestration, document processing, dataset preparation, training, evaluation, model serving, audit logging and lineage. Phase 1 is operated through configuration files and command-line tools, with a simple API in front of the promoted model.\n\n2. Component design\n\n2.1 Source connector and ingestion\n\nÂ¢ Service account with the drive.readonly scope. Target folders are shared with it, and root folder IDs are listed in source.yaml; the connector never traverses outside them.\n\n* Formats: PDF and DOCX. Native Google Docs are exported to DOCX. Legacy .doc is not supported.\n\nIndex step (built on the unstructured-ingest Google Drive indexer) returns id, name, mimeType, modifiedTime, md5Checksum, version and trashed.\n\n* Download step fetches bytes to workspace/raw/<run_id>/.",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1tBNovXCpW_otKxYOlwBDX_45BnpycTgs",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497220.79",
+      "date_modified": "1794495215.472",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "02_Developer_Backend_Technical_Design_Document.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

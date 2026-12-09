@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "74427172505251aa13878d16c742b3ff",
+  "text": "2. Vision and problem\n\nEnterprises want to use their internal documents with large language models, but sending sensitive data to third-party AI services creates privacy, security, compliance and vendor-dependence risks. Adapting open-weight models in-house is hard because data extraction, preparation, quality checks, fine-tuning and evaluation are usually separate, manual, error-prone steps.\n\nVision: a reproducible, configurable platform that takes an enterprise from raw documents to a validated, fine-tuned private model, with all data processing, training and hosting inside the enterprise environment.\n\n3. Objectives\n\nObjective Intent Data privacy and control Adapt open-weight models inside the organization's own infrastructure, reducing the need to share sensitive data with external providers Cost efficiency Reduce dependence on paid external LLM APIs; explore cost-effective adaptation of open-weight models Enterprise-specific Adapt models to organization-specific data, terminology, workflows and requirements customization Reusability A pipeline that works across domains, datasets and supported models with minimal changes Efficient resource use Use LoRA and QLoRA to cut compute and memory needs Reliable evaluation Compare fine-tuned models with their base models and selected frontier models using relevant metrics",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "1evnejaspIubR0ooFeVAHFDA8k6xnngKn",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.546",
+      "date_modified": "1794495215.51",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "05_Manager_Project_Charter.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

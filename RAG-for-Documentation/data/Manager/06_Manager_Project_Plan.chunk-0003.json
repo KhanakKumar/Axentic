@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "410026e76b8491aefa77e2972d7058f7",
+  "text": "Estimates assume reuse of established libraries and a constrained demonstration dataset. They exclude extensive data-licensing work, production deployment, live trading and building a large data warehouse. They are planning estimates, to be revised once implementation begins and data sources and components are confirmed.\n\nAxentic Labs | Sovereign AI | Project Plan\n\nPage 1",
+  "metadata": {
+    "data_source": {
+      "version": "5",
+      "record_locator": {
+        "file_id": "1ZzfK9sRCVLBhxjElR-18dz-e7vZ-Z1j4",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.586",
+      "date_modified": "1796754785.611",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "06_Manager_Project_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:03:05",
+    "page_number": 1,
+    "orig_elements": "eJztV99v2zYQ/lcIPdsa9YOilKdmWYMV6do0zTYgUSBQ5FlmLIkqJTlJs/7vO0p2ugDZgGHIwwA/Cfx4x7vvjvzOvn70oIYG2qHQyjsiXgxCBCtQXHCapjSigpY8jpIUQhYGQeotiNfAIJQYBNo/etIYq3QrBuindS0ezDgUa9DVekAkplmEPjv4TqthjWiYZjGindHt4Pyur4M09hEKOQv96GZBnoA0YzMQJlHi0xeR2Qkhr3/oB2gck3N9D/XnTkjwvuGGS7jozWhx7fLENRTSAn4m4gHP4jjjYZj5LE282QOKxii90k8mCWcxT5mfBIEz6cA2uu+1aftiV5HrRw8PVVOMypqxm+i51MYebAGN0PUEeZu1aMVmMzbCRpTSN5Xb8qVp3Mlj2w92lMNoQS2xtsMyeCPusU9aTktfi8av8MStliCkNGM7TL77SHMMmmVBGEYsCWNsYpIGUTBxC2KesYRzFsVRwDKa0ox5N9+wUI/e2Dnm/2MCCq/0fyTwPIm/C+asLEh8AEVtpBiMna+W1VvYvaegPIs+flluui8nv1/+dAw/l8y8/7hpLz6J5MPp6btTR2al6yf7q6+rs6y/OPnt/Y/r+9u39cUySNXXJfDt1fIquI2ny7zFzPDSOQc2324kLAeEClmLvi86a0rcpX4WMJ7sQyiN2WKWD87x5CjPf3UU8/xsqgM5c4XIc18KuYY8/2sH81y3FXYtz5W5a2sjEKmMqdyhjm2e/4JHVGD3dFrRuA54NCl2O8W5NbcYvjivRet3arU3HR66yVR0Xa2xisjih9227gu4H6yQu0eK+YA3qUlbjXjo3B5oq6lhyHx49mBDGibLIFzS7JLSIxodUTa9WvQs2rEpwfUrmBD7XQJVHIrVSoYlhxQEVwGKYKRoTBVnVHAxFXzAvJzx237QjRM/gmUfGyAW8N4QsyJYLVHWul+DIrUurbDaWbWKCCKNq63QLe4paOaVI06civQw+ORyDQ8E7mU9KsDvAG2PdZ72l1gmt2wrcmfsZkGw22qUsz90tXlwgr7AqOiABytn6QKXo67nBamFrebTyB2SXxvMehcUl6TDCrfOEvb8FmQwpHT8trrHtE0rgeimm6fHnHwJlW5njtPJs9zOAL6qzrRo2k8BsAIrbRtQvuvI/gp8ENbVYQuXrrzTY34+nhgPI+AypHHMeKkgixllqVJhGiYgs1ccT1nkpwsSZUnix9N4moGY0sTnDkCd8tkLwM7lMJwOw+kwnJ4PpzhLssNserXZdDzfaPJelD35g3w22BnUvZYcv8PljjJxlP+VBpeMBYmUEGacrzj+W8CeRKVULGQrykG+mgaHjGfu5/53Ed4jk+iGE8Jp4CcvIQcdPujwQYdf1GHGooMOv54On+NZJPgHjb35E/ZegzU="
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "3061d095c7bec2e3bbbbb05305bb752e",
+  "text": "MANAGER DOCUMENT\n\nProject Charter\n\nVision, objectives, scope, deliverables, success criteria and governance for approval\n\nProject: Sovereign AI, secure enterprise LLM fine-tuning (SovereignGuard PoC) | Version 1.0 | 12 Nov 2026 Derived from: SovereignGuard Technical Design Document v3 and the Sovereign AI Preliminary Project Report (05.10.2026)\n\n1. Project overview\n\nItem Detail Project Sovereign AI: Secure Enterprise LLM Fine-Tuning with Data Privacy, Model Sovereignty and Intelligent Automation (Phase 1 proof of concept codename: SovereignGuard) Programme Bachelor of Engineering (Computer Engineering), Savitribai Phule Pune University, 2026-27 Institution SCTR's Pune Institute of Computer Technology (PICT), Department of Computer Engineering, Pune Group Group ID 16: Khanak Kumar (41341), Manshri Atkar (41405), Atharva Joshi (41421) Project guide Dr. Kalyani Waghmare (Prof. Pranali Navghare is also acknowledged as a project guide) Planned duration December 2026 to about end of April 2027 (nine work packages; final report and demo close the project) Status of this Draft for guide approval; derived from the Preliminary Project Report dated 05.10.2026 charter",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "1evnejaspIubR0ooFeVAHFDA8k6xnngKn",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.546",
+      "date_modified": "1794495215.51",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "05_Manager_Project_Charter.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "0938ddec1ecc3000d175a7ce26f5267e",
+  "text": "End-to-End Pipeline (Single Data Source: Google Drive) Phase 1 Single Data Source ; ; ; . Google Dri From Documents in Google Drive to a Fine-Tuned Private LLM oe) C cr Yr >) Data Source Data Ingestion Data Processing Data Preparation Model Selection Training Pipeline Model Evaluation (Google Drive) (Fetch & Download) (Extract & Clean) (Training Dataset) (Choose Best Fit) (Fine-Tuning) & Deployment nm Load dataset & f=) Create File Index 4a Collect Stats Â£5 = rom folders; = File type detection - Generate training == = (JSONL) Evaluate model -â€”â€”=| examples relevance </> is input Evaluate open-source ull, ak * LLMs [| Compute . Create Document Text extraction </>] hyperparameters Google Drive = Registry (POF, DOCK, etc Selection criteria: ; 8 Create dataset v Performance Render training 4â€” ret sample (JSONL format) 5 = + Documents (PDF, Docx) | ty eer formal Lv toset size y {3 parameters config = + Text files Classify new and (remove noise, format Â¥ Domain suitability UEEAVAS M's) + Other enterprise files updated files text Â¥ Context length V Hardware requirements _ . Dataset Moet ee 93) Validate config e@ LLM as a Judge Structure-aware Versioning â€” e_ tb Download flies chunking Â¥ License (open source) ; 7%) (only newlupdated files) (split into smaller pieces! Run fine-tuning Authentication Example models: w/ Ousing Final model OAuth 2.0 7 ) Dataset validation SPU 2) Fine-tuned LLM) (Service Account) lz Dedupiicate) 7=| (quality checks} . cams (Fine-tuned LLM) =)",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1On4lj9nLgwt8NhvH2Ld1-z63mzLLieFk",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497221.711",
+      "date_modified": "1794495215.443",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "01_Developer_Architecture_Document_HLD.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 2,
+    "orig_elements": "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"
+  }
+}

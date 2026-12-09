@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "ba11378614ebfb6b209ca2c8d57f8f74",
+  "text": "3. Views and the data they show\n\nContent Backend data (ERD entity) Question box, generated answer, error message when the Promoted model via API model is unavailable Authenticate; unauthenticated requests are rejected API token Start processing of the configured source; show ingestion and PIPELINE_RUN, validation status STAGE_RUN Run list and detail: status, stage durations, errors, retries PIPELINE_RUN, STAGE_RUN Version ID (hash), record counts per split, linked source files DATASET, and configuration DATASET_SPLIT, RAW_ARTIFACT Registered models; dataset version, configuration, metrics, TRAINING_RUN, judge scores, frontier comparison, status, errors MODEL_ADAPTER, EVALUATION_RESULT User actions, stage transitions, artifacts; lineage from model REPORT, run and lineage back to source files records Role user, admin all admin admin admin only admin admin\n\nView\n\nAsk a question\n\nSign in\n\nDocument\n\nprocessing\n\nPipeline runs\n\nDataset versions\n\nModels and\n\nevaluation\n\nAudit logs\n\nThe ML engineer workflow below is the main admin journey: upload or select a dataset, validate, version, configure and run fine-tuning, then review the comparison with the base model and export.\n\niÂ« del export 9 Return comparis a | id enable model ex | orm & mere bs nein wa ae an ows geen resi as bent co sonar te\n\nFigure 2: Fine-tuning workflow sequence (Preliminary Report, Figure 5.7)",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "1aNIeqkWaz0-jqED7Jk4MbuLFC87ybJOa",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1796850011.337",
+      "date_modified": "1794495215.491",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "03_Developer_Frontend_Technical_Design_Document.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 2,
+    "orig_elements": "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"
+  }
+}

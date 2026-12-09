@@ -191,14 +191,11 @@ class GoogleDriveConnectionConfig(ConnectionConfig):
     )
     access_config: Secret[GoogleDriveAccessConfig]
 
-    @requires_dependencies(["googleapiclient"], extras="google-drive")
-    @contextmanager
-    def get_client(self) -> Generator["GoogleAPIResource", None, None]:
+    def _build_service(self) -> Any:
         from google.auth import exceptions
         from google.oauth2 import service_account
         from google.oauth2.credentials import Credentials as OAuthCredentials
         from googleapiclient.discovery import build
-        from googleapiclient.errors import HttpError
 
         access_config = self.access_config.get_secret_value()
 
@@ -213,7 +210,17 @@ class GoogleDriveConnectionConfig(ConnectionConfig):
                 key_data = access_config.get_service_account_key()
                 creds = service_account.Credentials.from_service_account_info(key_data)
 
-            service = build("drive", "v3", credentials=creds)
+            return build("drive", "v3", credentials=creds)
+        except exceptions.DefaultCredentialsError:
+            raise UserAuthError("The provided credentials are invalid.")
+
+    @requires_dependencies(["googleapiclient"], extras="google-drive")
+    @contextmanager
+    def get_client(self) -> Generator["GoogleAPIResource", None, None]:
+        from googleapiclient.errors import HttpError
+
+        try:
+            service = self._build_service()
             with service.files() as client:
                 yield client
         except HttpError as exc:
@@ -225,13 +232,34 @@ class GoogleDriveConnectionConfig(ConnectionConfig):
             error = ValueError(f"{exc.reason}")
             error.status_code = exc.resp.status
             raise error
-        except exceptions.DefaultCredentialsError:
-            raise UserAuthError("The provided credentials are invalid.")
+
+    @requires_dependencies(["googleapiclient"], extras="google-drive")
+    @contextmanager
+    def get_changes_client(self) -> Generator[Any, None, None]:
+        from googleapiclient.errors import HttpError
+
+        try:
+            service = self._build_service()
+            with service.changes() as client:
+                yield client
+        except HttpError as exc:
+            if exc.resp.status == 401:
+                raise UserAuthError(
+                    "Authentication failed. The credentials may be invalid, expired, "
+                    "or missing required scopes."
+                )
+            error = ValueError(f"{exc.reason}")
+            error.status_code = exc.resp.status
+            raise error
 
 
 class GoogleDriveIndexerConfig(IndexerConfig):
     extensions: Optional[list[str]] = None
     recursive: bool = Field(default=False, json_schema_extra={"x-runtime-eligible": True})
+    state_file: Path = Field(
+        default=Path("page_token.json"),
+        description="Path for persistent Google Drive change tracking state.",
+    )
 
     def model_post_init(self, __context: Any) -> None:
         if self.extensions is not None:
@@ -242,6 +270,10 @@ class GoogleDriveIndexerConfig(IndexerConfig):
 class GoogleDriveIndexer(Indexer):
     connection_config: GoogleDriveConnectionConfig
     index_config: GoogleDriveIndexerConfig
+    pending_changes: Optional[tuple[list[dict], str]] = field(default=None, init=False, repr=False)
+    permissions_snapshot: dict[str, list[dict]] = field(
+        default_factory=dict, init=False, repr=False
+    )
     fields: list[str] = field(
         default_factory=lambda: [
             "id",
@@ -252,7 +284,8 @@ class GoogleDriveIndexer(Indexer):
             "sha1Checksum",
             "sha256Checksum",
             "headRevisionId",
-            "permissions",
+            "permissions(id,type,role,emailAddress,domain)",
+            "parents",
             "createdTime",
             "modifiedTime",
             "version",
@@ -292,6 +325,173 @@ class GoogleDriveIndexer(Indexer):
                 )
             else:
                 raise SourceConnectionError("Google drive API unreachable for an unknown reason!")
+
+    @staticmethod
+    def get_changes(
+        changes_client: Any, page_token: str
+    ) -> tuple[list[dict], str]:
+        changes = []
+        new_start_token = None
+
+        while page_token:
+            response = changes_client.list(
+                pageToken=page_token,
+                spaces="drive",
+                includeRemoved=True,
+                supportsAllDrives=True,
+                includeItemsFromAllDrives=True,
+                pageSize=100,
+                fields=(
+                    "nextPageToken,newStartPageToken,"
+                    "changes(fileId,removed,file(id,name,mimeType,fileExtension,trashed,"
+                    "parents,permissions(id,type,role,emailAddress,domain)))"
+                ),
+            ).execute()
+            changes.extend(response.get("changes", []))
+
+            page_token = response.get("nextPageToken")
+            if not page_token:
+                new_start_token = response.get("newStartPageToken")
+
+        if not new_start_token:
+            raise SourceConnectionError(
+                "Google Drive changes response did not include a new start page token."
+            )
+        return changes, new_start_token
+
+    @staticmethod
+    def _canonical_permissions(permissions: Optional[list[dict]]) -> list[dict]:
+        return sorted(
+            permissions or [],
+            key=lambda permission: json.dumps(permission, sort_keys=True),
+        )
+
+    def _snapshot_file(self, file_data: FileData) -> dict:
+        return {
+            "name": (
+                file_data.source_identifiers.filename
+                or file_data.display_name
+                or file_data.identifier
+            ),
+            "permissions": self.permissions_snapshot.get(file_data.identifier, []),
+        }
+
+    def _read_state(self) -> dict:
+        state_file = self.index_config.state_file
+        with state_file.open(encoding="utf-8") as state_stream:
+            state = json.load(state_stream)
+        if (
+            not isinstance(state, dict)
+            or state.get("drive_id") != self.connection_config.drive_id
+            or not state.get("pageToken")
+            or not isinstance(state.get("pageToken"), str)
+            or not isinstance(state.get("files"), dict)
+        ):
+            raise SourceConnectionError(
+                f"Invalid Google Drive change state in {state_file}; "
+                "verify it belongs to the configured drive and contains a file snapshot."
+            )
+        return state
+
+    def _write_state(self, state: dict) -> None:
+        state_file = self.index_config.state_file
+        state_file.parent.mkdir(parents=True, exist_ok=True)
+        temporary_file = state_file.with_name(f".{state_file.name}.tmp")
+        temporary_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        temporary_file.replace(state_file)
+
+    def _is_in_scope(self, files_client: Any, file_record: dict) -> bool:
+        drive_id = self.connection_config.drive_id
+        parents = list(file_record.get("parents") or [])
+        if not self.index_config.recursive:
+            return drive_id in parents
+
+        pending = parents
+        visited = set()
+        while pending:
+            parent_id = pending.pop()
+            if parent_id == drive_id:
+                return True
+            if parent_id in visited:
+                continue
+            visited.add(parent_id)
+            parent = files_client.get(
+                supportsAllDrives=True, fileId=parent_id, fields="id,parents"
+            ).execute()
+            pending.extend(parent.get("parents") or [])
+        return False
+
+    def _get_created_file_data(self, files_client: Any, file_id: str) -> Optional[FileData]:
+        file_record = self.get_root_info(files_client=files_client, object_id=file_id)
+        if (
+            self.is_dir(file_record)
+            or file_record.get("trashed")
+            or _should_skip_file(file_record)
+            or not self._is_in_scope(files_client, file_record)
+            or not _matches_extension_or_native_export(
+                file_record, self.index_config.extensions
+            )
+        ):
+            return None
+
+        self.permissions_snapshot[file_id] = self._canonical_permissions(
+            file_record.get("permissions")
+        )
+        self._set_file_path_metadata(files_client, file_record)
+        file_record["permissions"] = self.extract_permissions(file_record.get("permissions"))
+        file_data = self.map_file_data(file_record)
+        file_data.metadata.record_locator["drive_id"] = self.connection_config.drive_id
+        return file_data
+
+    def _set_file_path_metadata(self, files_client: Any, file_record: dict) -> None:
+        root_info = files_client.get(
+            supportsAllDrives=True,
+            fileId=self.connection_config.drive_id,
+            fields="id,name",
+        ).execute()
+        root_name = root_info["name"]
+        parent_id = (file_record.get("parents") or [None])[0]
+        parent_names = []
+        visited = set()
+
+        while parent_id and parent_id != self.connection_config.drive_id:
+            if parent_id in visited:
+                raise SourceConnectionError(
+                    f"Cycle encountered while resolving parent folders for file "
+                    f"{file_record.get('id')}."
+                )
+            visited.add(parent_id)
+            parent = files_client.get(
+                supportsAllDrives=True,
+                fileId=parent_id,
+                fields="id,name,parents",
+            ).execute()
+            parent_names.append(parent["name"])
+            parent_id = (parent.get("parents") or [None])[0]
+
+        if parent_id != self.connection_config.drive_id:
+            raise SourceConnectionError(
+                f"Could not resolve the parent folder path for file {file_record.get('id')} "
+                f"under Drive root {self.connection_config.drive_id}."
+            )
+
+        folder_path = "/".join([root_name, *reversed(parent_names)])
+        file_record["parent_path"] = folder_path
+        file_record["parent_root_path"] = root_name
+
+    def _write_changes_report(self, changes: dict[str, list[str]]) -> None:
+        report_file = self.index_config.state_file.with_name(
+            f"{self.index_config.state_file.stem}_changes.txt"
+        )
+        report = []
+        for section in ("created", "changed permissions", "deleted"):
+            report.append(f"{section.title()}:")
+            report.extend(f"- {name}" for name in changes[section])
+            if not changes[section]:
+                report.append("- (none)")
+            report.append("")
+        report_file.parent.mkdir(parents=True, exist_ok=True)
+        report_file.write_text("\n".join(report), encoding="utf-8")
 
     @staticmethod
     def count_files_recursively(
@@ -343,6 +543,12 @@ class GoogleDriveIndexer(Indexer):
         but also that the provided drive_id is valid and accessible.
         """
         try:
+            if self.index_config.state_file.exists():
+                state = self._read_state()
+                with self.connection_config.get_changes_client() as client:
+                    self.pending_changes = self.get_changes(client, state["pageToken"])
+                return
+
             with self.connection_config.get_client() as client:
                 # First, verify that the Drive API is enabled.
                 self.verify_drive_api_enabled(client)
@@ -471,7 +677,10 @@ class GoogleDriveIndexer(Indexer):
         extensions: Optional[list[str]] = None,
         recursive: bool = False,
         previous_path: Optional[str] = None,
+        root_path: Optional[str] = None,
     ) -> list[dict]:
+        if root_path is None:
+            root_path = previous_path
         fields_input = "nextPageToken, files({})".format(",".join(self.fields))
         # `trashed = false` excludes items the user has moved to Drive's trash;
         # without it, files.list returns trashed items in shared-drive corpora.
@@ -515,13 +724,14 @@ class GoogleDriveIndexer(Indexer):
                                 extensions=extensions,
                                 recursive=recursive,
                                 previous_path=f"{previous_path}/{dir_name}",
+                                root_path=root_path,
                             )
                         )
             page_token = response.get("nextPageToken")
             if page_token is None:
                 done = True
         for r in files_response:
-            r["parent_root_path"] = previous_path
+            r["parent_root_path"] = root_path
         return files_response
 
     def get_root_info(self, files_client, object_id: str) -> dict:
@@ -536,8 +746,12 @@ class GoogleDriveIndexer(Indexer):
         recursive: bool = False,
         extensions: Optional[list[str]] = None,
     ) -> list[FileData]:
+        self.permissions_snapshot = {}
         root_info = self.get_root_info(files_client=files_client, object_id=object_id)
         if not self.is_dir(root_info):
+            self.permissions_snapshot[root_info["id"]] = self._canonical_permissions(
+                root_info.get("permissions")
+            )
             root_info["permissions"] = self.extract_permissions(root_info.get("permissions"))
             data = [self.map_file_data(root_info)]
         else:
@@ -550,6 +764,9 @@ class GoogleDriveIndexer(Indexer):
             )
             data = []
             for f in file_contents:
+                self.permissions_snapshot[f["id"]] = self._canonical_permissions(
+                    f.get("permissions")
+                )
                 f["permissions"] = self.extract_permissions(f.get("permissions"))
                 data.append(self.map_file_data(root_info=f))
         for d in data:
@@ -598,14 +815,96 @@ class GoogleDriveIndexer(Indexer):
         return [{k: v} for k, v in normalized_permissions.items()]
 
     def run(self, **kwargs: Any) -> Generator[FileData, None, None]:
-        with self.connection_config.get_client() as client:
-            for f in self.get_files(
-                files_client=client,
-                object_id=self.connection_config.drive_id,
-                recursive=self.index_config.recursive,
-                extensions=self.index_config.extensions,
-            ):
-                yield f
+        state_file = self.index_config.state_file
+        if not state_file.exists():
+            with self.connection_config.get_changes_client() as client:
+                token_response = client.getStartPageToken(supportsAllDrives=True).execute()
+            start_token = token_response.get("startPageToken")
+            if not start_token:
+                raise SourceConnectionError(
+                    "Google Drive did not return a start page token for change tracking."
+                )
+
+            with self.connection_config.get_client() as client:
+                files = self.get_files(
+                    files_client=client,
+                    object_id=self.connection_config.drive_id,
+                    recursive=self.index_config.recursive,
+                    extensions=self.index_config.extensions,
+                )
+
+            state = {
+                "drive_id": self.connection_config.drive_id,
+                "pageToken": start_token,
+                "files": {file.identifier: self._snapshot_file(file) for file in files},
+            }
+            for file_data in files:
+                yield file_data
+            self._write_state(state)
+            return
+
+        state = self._read_state()
+        if self.pending_changes is None:
+            with self.connection_config.get_changes_client() as client:
+                self.pending_changes = self.get_changes(client, state["pageToken"])
+        changes, new_start_token = self.pending_changes
+        self.pending_changes = None
+
+        changes_by_file_id = {}
+        for change in changes:
+            if file_id := change.get("fileId"):
+                changes_by_file_id[file_id] = change
+
+        previous_files = state["files"]
+        report = {"created": [], "changed permissions": [], "deleted": []}
+        new_files = []
+        with self.connection_config.get_client() as files_client:
+            for file_id, change in changes_by_file_id.items():
+                previous = previous_files.get(file_id)
+                file_record = change.get("file") or {}
+
+                if change.get("removed") or file_record.get("trashed"):
+                    if previous:
+                        report["deleted"].append(previous["name"])
+                        previous_files.pop(file_id)
+                    continue
+                if not file_record:
+                    continue
+
+                if previous:
+                    permissions = self._canonical_permissions(file_record.get("permissions"))
+                    if permissions != previous["permissions"]:
+                        report["changed permissions"].append(
+                            file_record.get("name") or previous["name"]
+                        )
+                    previous_files[file_id] = {
+                        "name": file_record.get("name") or previous["name"],
+                        "permissions": permissions,
+                    }
+                    continue
+
+                if (
+                    self.is_dir(file_record)
+                    or _should_skip_file(file_record)
+                    or not self._is_in_scope(files_client, file_record)
+                    or not _matches_extension_or_native_export(
+                        file_record, self.index_config.extensions
+                    )
+                ):
+                    continue
+
+                new_file = self._get_created_file_data(files_client, file_id)
+                if new_file is None:
+                    continue
+                new_files.append(new_file)
+                previous_files[file_id] = self._snapshot_file(new_file)
+                report["created"].append(new_file.source_identifiers.filename)
+
+        state["pageToken"] = new_start_token
+        self._write_changes_report(report)
+        for file_data in new_files:
+            yield file_data
+        self._write_state(state)
 
 
 class GoogleDriveDownloaderConfig(DownloaderConfig):

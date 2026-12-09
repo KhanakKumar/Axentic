@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "3de2f8fbfac3cf6a1389da23dac954f4",
+  "text": "DEVELOPER DOCUMENT\n\nFrontend Technical Design Document\n\nUser-facing views, roles, backend dependencies and open design decisions\n\nProject: Sovereign AI, secure enterprise LLM fine-tuning (SovereignGuard PoC) | Version 1.0 | 12 Nov 2026 Derived from: SovereignGuard Technical Design Document v3 and the Sovereign AI Preliminary Project Report (05.10.2026)\n\n1. Scope and status\n\nThis document defines what the user-facing layer of Sovereign AI must do and what it needs from the backend. The sources are deliberately light on the frontend, so this document records the requirements that exist and marks every design decision that does not yet exist as To be confirmed.\n\nDecision needed: The sources conflict on scope. The TDD (v3) lists a user interface or dashboard as a Phase 1 non-goal (Phase 1 runs on configuration files and a command line). The SRS (4.3.1) requires a simple web interface or API for asking questions, plus administrator views. The Preliminary Report lists a user-friendly frontend as future work. This document therefore treats a minimal web interface as the Phase 1 target if the team keeps the SRS requirement, and the full dashboard as future scope.",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "1aNIeqkWaz0-jqED7Jk4MbuLFC87ybJOa",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1796850011.337",
+      "date_modified": "1794495215.491",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "03_Developer_Frontend_Technical_Design_Document.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "055b0040a62374f25a3dcc4ac764c106",
+  "text": "6. Management, reporting and re-planning\n\n* Tools and cadence: shared task board and version-controlled repository; issues with clear acceptance criteria; progress reviews at regular meetings; the guide consulted at milestones and when a decision changes scope or risk.\n\nÂ¢ Decision log: record decisions on scope, external data access, model choice and evaluation.\n\nÂ¢ Module handover: each completed module documents inputs, outputs, dependencies, tests and known limitations.\n\nÂ¢ Reconciliation: at the end of each milestone compare planned and actual effort, record the cause of variance, and adjust later tasks. Highest-uncertainty items: external data access, table extraction quality, GPU availability, training-data quality, and the time to build a defensible evaluation set.\n\nIf the schedule tightens: protect the evaluation framework, base-model comparison, fine-tuning experiments and error analysis first; defer efficiency measurement and cross-dataset repeatability.\n\nAxentic Labs | Sovereign AI | Project Plan\n\nPage 3",
+  "metadata": {
+    "data_source": {
+      "version": "5",
+      "record_locator": {
+        "file_id": "1ZzfK9sRCVLBhxjElR-18dz-e7vZ-Z1j4",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.586",
+      "date_modified": "1796754785.611",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "06_Manager_Project_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:03:05",
+    "page_number": 3,
+    "orig_elements": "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"
+  }
+}

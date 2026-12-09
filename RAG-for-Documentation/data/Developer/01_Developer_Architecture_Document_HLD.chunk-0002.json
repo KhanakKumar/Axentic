@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "944be49a14dc7ad1872f8c13ce94c07f",
+  "text": "2. Architectural drivers\n\nDriver What it means for the design Data sovereignty No external system receives raw data. Processing, training and hosting stay inside the enterprise environment. Incremental Only new or modified files flow through the pipeline. A trigger policy decides when a fine-tuning run processing starts. Structure awareness Extraction and chunking follow titles, sections, lists and tables instead of fixed-size splits. Reproducibility Immutable dataset versions, manifests, configuration snapshots, pinned library and model versions, recorded seeds. Auditability Every stage, user action and artifact is logged with run IDs. Lineage links source file â†’ dataset version â†’ model. Modularity Stages are modular and testable, and driven by versioned configuration files.\n\n3. End-to-end architecture\n\nThe platform sits between the enterprise document store and the internal applications that use the fine-tuned model. The Data and Training flow (ingest â†’ process â†’ prepare â†’ version â†’ fine-tune â†’ evaluate) produces a model. The Query flow (authorize â†’ process query â†’ private fine-tuned LLM â†’ response) serves it. An Audit and Monitoring layer (audit logs, monitoring, data lineage) spans both. There is no retrieval step: answers come from the fine-tuned model itself.",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1On4lj9nLgwt8NhvH2Ld1-z63mzLLieFk",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497221.711",
+      "date_modified": "1794495215.443",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "01_Developer_Architecture_Document_HLD.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "eJztWF2P27YS/SuEn3qBtVbftvapi26CLOIkbbNFH+LAoCVKYlYiFZGy4wT57z1D2Xu9gfuFi+QCrbGAVxpyOGcOySGP3nyaiEa0QtmVLCZXbFLMizILozgLgshP8rgI/dxPoiKPw8APRTy5YJNWWF5wy9H/0yTXui+k4lYY997wnR7sqhayqi0ssZ9F8Nmbt7KwNazhPIth7bRUlvzevAmy0PMvWBBkvhe/vWAPhjCZexkZ5rHvJacMowssE7MzVrSUx4/yg2hedzwXk89oILgro4ce74QS72KV9wL/XNrBLIvjbBaGgTcLgsnoIVatLmQpj7skYZB4cRxRl070rTRGamVWez7efJpg0MLFqHo9dC45gjYY0a9Ey2XjTJP7mit+fz+0vI983/++oiYv1y2N7MxjDz953DQoY/sht0MviilIt9Pge/4BEyhz9+pJ3noVgm1kLnie60FZ53sAMYb3sywIwyhJQySTpvMgClIaHuyGfuinsyhJ0iyNwlky2uNZlqSzWRLFUZBk/tzPksnbz+D202ToiKx/V84Fts1fy/l30noM7SQEhKJevcixxVaNzrnV/bh8e7kR+x0brJ9Hr95P77v3P/x6d3Mtnq0TvXh1r37+iacvnz69fUqplLJ56P9Kxc27TC2qrZ2/rDfPwkURTD+mUftxsZDi6b3bMBsgw8Imh9m4g5BubmFa5Q03ZtX1eo1W35tlQZQcQhQSaIFyR44/XC2Xv1CKy+VzRwB7TmQsl17O81osl8fzulxKVWEul8tCb1WjOSyV1hUNStkulzdiIxqNTXdISPGWZmDiB6uHttV1n9eSoGLQ1Y3OB1fcni1uvK4oD5521zlP3nWNBK1I63LfLM1KfLA9z/eVAQDFxBUwVQ28EuN8CVW5GQQV9lGVwCym0yCYBuFd6F+F0VWUuFIBz5Ua2rWgCQyIUIswzsNjR5h5w1y6WBfUZ4/zTtrGFbIvy3Ui0mQ+z+d+PAujPJ6XsfD9KFrHScbneRp8vXI9n3spFeN55CWuXI+GEJvMi8gQpmnqRacse6dzwT4X7HPB/vYFe54lbjf/Uwp2S7W1465QIYVLl8HlcQKXh2HN5Y+9fodY5vJ6XI7s+pYdZ3X5aOmOGV4+HAgrFwz0WL5uxBRl3nvXVd/s2HCW/m9c1o/PmRt3rLBfa26ZtKwVXBlW6p7ZWrBCGFkpdoOiyIxGP5wHyu7YS83gLnqFc2ms1QzrRWAkw3q+ZVRFPQZSc4G6qqoLBg6kwhPjqmC1NpaejeU7JpWRhXDhkILou14aetzIXiuaHY/dKpR4ekS4V6rZMSW2DBAPVDFaC0Dd6C3GwTauajdeJzvRSCVwlAKArCok2mmslB0yyxHVsG0tFOMYQImpHRzCflCse4BOIHtrPPb6MP+Mb4ltNLMn49xi2bm88npQ9+RT6sZhofPZXDAz7jg8NdJY4/q6pWIoe4uDhukSGD5gbRn5UTCD5UwxfxYAUgy5XEsYduy2bQfn6Bg2wrL9/sbQLVeyxLLEY65VKSvcGhwyo3hnak0NnVQKdDVy3fN+53CAQ9EcDTNWKXQyQhSAcD0UEiHH+E/Qb0eMVOKCUdVjR9mDJlninUnDGg2yC7aVtnZ83t5gqAVIhifCq3vDxlPcTR1bDr4vwuVAtZN+g+zLBE91cdA99gIMNbwnfK8JGfjFJLWjdeQatBBrF+7NlSHF1rvD2AD6mDG3nLxHNy1yP3XTmgUiSvBXigx85Vk6K8so8tdZXgRFil389YRx5MEUBmk4XqMOBpyMnk+GLPodw+hyvmed71nne9b/4Z6VJEHwD7pnfWthHHnsicKy1lPhDp3/wv9L0jgtYn+G6hynYV5GPPP5WkShL4LS92FLv+qXzIDKcTLzgsOXTDLEEMLpKIRJEp+0jE7nkn0u2eeS/e1LdhaF2flb5v8mSv/0onxc4+9IvDXcQoe2zEAKsbWwW4Fb+xcysdhnD02iSZnRZR89pNqL06PsDVqgcbEgXZeD4hPFQUdQUKd0aZS7g151ovK7ceJOiZC9UjzdJIiCU01/oGoegJ1qFBveDKhE/2GjMCSxc4z/p4EE2oiZD7bWPcnJP4D93jmc7CA3CHTM02Lx4lTPXpgO9AITlSfStJDs12pUjo7MF1pJzA/RiWMSqhHYqA0qkYTrQ+uFU32kD0knYryOPkasta1ddqAS0lJpRISaJyow7aK7QgyzBaFQcS0A97o9OcPAZURTPtJ1L3lPmm8j7mjlfX77Gw+NOKs="
+  }
+}

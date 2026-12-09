@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "0060f144d9437febc1bf9772489413de",
+  "text": "4. Behaviour and quality requirements\n\nAccess: two roles only (administrator, user). Dataset-version views are visible to administrators only (FR-6).\n\nErrors: if a source or service cannot be reached, show the recorded failure and its limitation. Never show substituted or fabricated results (SRS 4.3.4).\n\nSecrets: credentials must never appear in the interface, logs or reports.\n\nRun and evaluation views: show dataset version, configuration, metrics, judge scores, frontier-model comparison, status and errors (SRS 4.3.1).\n\nHardware: a standard workstation and browser are sufficient for the user-facing application (SRS 4.3.2).",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "1aNIeqkWaz0-jqED7Jk4MbuLFC87ybJOa",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1796850011.337",
+      "date_modified": "1794495215.491",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "03_Developer_Frontend_Technical_Design_Document.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 2,
+    "orig_elements": "eJztWV1v2zYU/SuEn1rA1kRSEiU/tWsa9GvplmToQ1wYlEjZrGXRIam4WdD/vkvKTpM1BdoNgR+mJ4eHvOS9l+Q5uszFzUg2ci1bN1diNEUjEReFwCkuUh7TuOYcJyVn0MqkKOqEjcZotJaOC+44jL8ZVVoboVrupA3thl/rzs2XUi2WDpAkLijY7OCtEm4JKMmLBNCNVq3zdhcXuEgigAjLsgh/HKNbICcsSgNAWBIVDyK9EUAje22dXPtIflefZXO24ZUcfYEO7/Dc6s5A2/sJbTmvjISfEDhmRZancYxxRGkIM4xYa6FqdTskSYqU4DRKCuyHbKRZK2uVbu18l5GLmxFMKsIaC6O7TQjPu9ZZaeZyzVUToNFqyVu+WnVrbmgcx88Wviuq9NrPHOB+RJze7+pa60xXuc5IMYG0uwl+xj/DFqoqNCPF19ECFrtSleRVpbvWBdu9E/3ysNGYEJpmJEloluWY4sxPj0lKYhJnjKZpVmSUsLTHEzgGGWMpTShOiziPi3T08Qvk9mbUbXyy/l8xC7g4/zHm+859bzE/ysgKrtm80RV32vQH2Kgrubu1uHxL319OVpvLFx/Oj57LV2Wq371ftad/8Ozk+Pj1sQ+mVs3teH7yWl6uPvC/4smny5dH7M0q+a3s3h2/yNl1+eY9D1fmCjyDo+0NaH+HIODKATSvGm7tfGN0Cb1xlCdFlu6XEAq8BS+vveGL6Wz2pw9xNnsb8oDe+kTMZlHFq6Wcze7u7Gym2gXs5mwm9LZtNAdkofXCT+qjnc2O5JVsNFy7fUAtX/s9GMV0fts3Pza6dbIV83NZLVtV8QY6rVq08yNddZ7too2o91O4602Ygm82DYz18f2y61Z2Lj87w6sdSYCnchTYrF10fCH7jZPtImwl5MTdIww4U9kE4wkm5ySeEjqlaWANsJy33bqUfieJz6yDZbxFEqFf5ZJfKSAqxFuBLjveKHeNjLzsIK/ed+vn2Dt9rlwTCO6fRJ4LxrHEuMxTwVlZlxUQKotZlsRxVtHHJPIiop6lM7wn8h4o4iJiHiBpnEXxg0hvNBD5QOQDkR+EyDEw+UDk/47IA2J+4lv6LvM/rypp7RS5rUZGN9Ii3TbX6AkXa9UqSK0/L2PkT9nTCB0BR1npJrudRVdKbi2CxeEvq8pGIqfRPdP9fMenk+xpdFdC3sGQ155rH1CROmeCCFpnVV1SWhS0Zv5cU8FyWWKcPrqKFBSE4Y6K0DgpoiRoRsYK//H/LbIzGlRkUJFBRQ6hIgXB2aAih1CRl8YA1U+RqhFHPb0hbdDuJqCKt612qJRQT/h8izGyS71FbukRf6akQDWcR0h/KD+Us6hRa+VCHiJ0Akk1vY3tSuuU6yAXfomal8anC1pG2q4Bwydnp2coiWiU/LjgxFSknFNclykToqYiK0ue1zFmrMyxTB5RcFivJuxWcHoAkyTKAsBSKE4eRHqjQXAGwRkE5yBlS5YM708HEZwzCRzmQHHgR/j7wBuL1p11qA1SAUFJbpBqg8YA20pTAyWOUaMX1uuGkRttnP1hgeCkIjyB7wuWpDTNwSOSYrhJWcWlZOTRKxK4GnDe7lYkJAON6+sP6CoeRHqjQSAGgRgE4iAVCbDZIBCHEIjTrg2VhLziTRd87x+rpn0VIfqHLLTbyjGqdFurRWfC0DECKoeywo7Rp04sJLJwyiS0ap9AJc0EopENGK3BQ2W9hYVapbP9mqEa+lqH4J94+Cp4LZM4kUCpaYnzjNQsJSInVV5S4OBHlJnc/9ubkuJWZnqA0v0zV0JoqDq+RXqjQWYGmRlk5iB1CCviQWYOITOvuBFbsJ76dy8H5A9ttNVmZfunq6AHpdFb64sSA0rS1bWqFCyHaihDfHXij+AEqhNIPrqThK/6Qb6nHx//BhbBnAI="
+  }
+}

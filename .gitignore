@@ -220,6 +220,7 @@ logs/
 .env.*
 !.env.example
 page_token.json
+page_token_changes.txt
 token.json
 credentials.json
 client_secret*.json

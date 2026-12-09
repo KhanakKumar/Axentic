@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "2434644d21f366ccc61c34a317952be6",
+  "text": "5. Model evaluation plan\n\nÂ¢ Fixed test set: the held-out test set is frozen before experiments begin and never used for tuning; the base model and every adapter are scored on it with the same settings and seed.\n\nÂ¢ Automatic metrics: perplexity, ROUGE-L, BLEU, BERTScore; exact match and F1 for QA; accuracy, precision, recall where applicable.\n\nÂ¢ LLM-as-a-judge: a locally hosted judge from a different model family scores relevance, faithfulness, completeness, clarity and safety against a written rubric, calibrated against human-labeled samples.\n\nÂ¢ Safety: leakage probes that try to elicit memorized or masked content, and a residual-Pll scan of outputs.\n\nÂ¢ Frontier benchmark: same prompts and same judge for the fine-tuned model and the frontier models, sanitized or synthetic data only.\n\n* Efficiency: training duration, inference latency, GPU memory, throughput, cost.\n\nÂ¢ Reporting: report results on all tasks including failures; report dataset split, LORA or QLoRA settings and evaluation conditions.",
+  "metadata": {
+    "data_source": {
+      "version": "3",
+      "record_locator": {
+        "file_id": "15yY7i8D1jSpkJuaa3-BPUHWBg38RBVb5",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1796850010.502",
+      "date_modified": "1794495215.501",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "04_Developer_Test_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 2,
+    "orig_elements": "eJztmt1z2zYSwP8VjB5vJB4+CH4oL02auO3FvTiO3c5NlNGA4FJCTZEsAdpWM/3fbwHKrpO6N765sf1wfLHAxS6Axcf+vAQ/fp5BDTto3NqUsyWZVZRyGQNnFfCcsUpxEBVkVcpYUsqymM3JbAdOlcop1P88023bl6ZRDmx4rtW+Hdx6C2azdSiJaS7Q5iC+MqXbopRneYzSrjWN83YfP7I8jlDEhKAR/zQnfwhyFsVekGUiEvcKgglKZnZvHey8HyfmGuoPndIw+x0r/HDXth16fPajxGdY6x7wJ7jN0jzJJKWMRpLy2WgB611bmsrcqsRxLjmTqMK8Sgf9zlhr2sauD/Px8fMMGy1DH5u+HbrgnB/aYKFfw06ZOohmF1vVqIuLYad6QSn9ZuOrIt3ufMtBPGpQ+WXV0FjXD9oNPZQLnHS3YN+oa1xAo8NjZNQu2mBnl0aD0rodGhdsbwYxdk/znHEuZMLjWCRJxgRLfPOMS045TVIhZZIngqdylMdpLpM0lSIWTOY0o7mcffod5/bzbOj8ZP1/+Vzisfkfff5ycH/VmdfqQeMhW9etVq7txw3cm0s4nFlWvBXvfl1cdL9++/PZ65fwfSHb43cXzel7lfzz6OiHI+9MZepbfbn/V2qy1+yXD93FPwalxOLVyfn3P7/aiOz01U+FDEfmEkeGW9sbiPEMocPaoWita2XtuuvbAmtplFEq+E0XpcHR4ij33vDb5Wp17l1crd6GeSBv/USsVpFWegur1d2VXa1Ms8HVXK3K9qqpW4WSTdtufKPe29XqNVxC3eKxu3GoUTu/BjMar2/r1mfYxvqkVk3UldWNptt3QVN1XW1wGtGNvx+qjV3DteuVPsQCHBDMQshqNoPawLg+0GzCiqHr7ou4gFsnWTC2YPyM0yUXSyFDcEDLdTPsCvALxv0EOuzGW8iI/NjiBiJwqeohjIV02Js3uxnnmXF1CF1fB+giZpCnMSuKpFJpVpUxLfMUaEwllmL2iAE6D9E25vFNgB4FUqRR4gU84UmU3SsZjaYQPYXoKUQ/R4jOWZLnU4j+jyE6SPr/4l/huzF9NVCquf+rODnCyFYSv+2JBbckbgtkC3W5wAh7KybGkqpvf4OGFFC1PRC4xrkxPtZbFG1MQ1RTkgZnrSe4C0uCWsQNDa7Bi9BmoSyQXUCJ1/SKe4KRv3Noga4Qi5sS7ZAvxpEr47bBzOKS+BE4bMgGSwtQRnfxc2ys+8HH6XsIxHKuikqwXDI8CzxJ86LSOcbeCrepzLJHJFA2Aie5JdAowDN54A12H9F7JaPRRKCJQBOBnoVAXOZyItATEejl4NodOqAJRuLeaLsk6HVXw7Vx+zk5fXf+3ZvF8Zy8On5zjn/fnJ598Kh4gQxCFwma6m0gwxEL1Hn/8gXBMzPgBKB5h6tn/LrPCZZUXZOrLSBuDvNW1PBgmKQZFaBSPFV5wSspY6ayirIykaoshYBHT2dS+lU6k7Hb5EXitr1XMhpNMJlgMsHkeWASJ9kEkyeCyfHxjwtlF2rxy1BuYEkU8fuirvdk22L0K0mQ+2Rmh3U4zgp8v4fMpFI7g6ohFbHIixouVaNhjhWYkFRD3YC1c4L7s/Mb/PBUqx5JNSYnqgJf3CiDa4c9XGEVKpJ+KBBtqKxqU/Q+sN4qbXHRm0WtCuzOt+Dbtg+HEqYxWtGEZVUlaJpWBS1TnbFYx6mi+jEzHB4lnjjxLZQOglxELCAoliLi90viCUoTlCYoPds1SJLHE5SeCkofAhWWpAZ1gX0QvwzIF7dVjrh+T1xLAF00iCHYtb35zb8H6zGzsRdY0m2DBHHzABiFVLKmHFS9OMFcxmrVkLYiGKq7wT2cGrqoqkKzvJSpzDKo0hIlPM0EVboCVj56KpOzPKJ3UhlOBY/kIXERkbxPcjCaqDFRY6LG89zMpFk6UeOpbmZ6DPwGelJAo7f+zCzH6xBcj13nDrchXnDIafyNyxZ/TQMLNzSIjj/uW0LFTYNBjJmLVY1xN7Sx+waV/Gs4H+JI29T7h+ME0pxVTFU0oVx4snBIQeiyEhIof8wvsQ70kF/hhNFsfA+G0JARu1cyGk04mXAy4eRZkhA8FGzCyePh5G/kTVVhXoH8wOwDh2r8fTwphz44MiemCa+/NJAaT2Lj70u+OzkfsxAsuy1u0c0WMwv/zgvPy0N5wEvIgQkuioylUGlFlcwgL1KeaMrVo9+UcCZElN/lAY/TSIzJRBKH6P9nyWg08WDiwcSD50kvaDx9m/tU6cUpdG3vP6takj4U/Zuloca8om2Ivyd3yl5YRISuh9Jjo8INh/NrX9zo+1jlPw6zOBVIiON3py99IvH+uMXCF99s3fl4WLdNaXzpr15Wffo3G6R9+Q=="
+  }
+}

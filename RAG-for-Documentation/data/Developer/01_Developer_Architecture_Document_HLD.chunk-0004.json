@@ -1,0 +1,69 @@
+{
+  "type": "CompositeElement",
+  "element_id": "846bf81952f9f4d1e6425516b6fdc0b0",
+  "text": "Pipeline and training status Source files -- dataset version â€” model t ! 1 ! ! 1 1 ! ! ! ! I! ! 1 ! 1 1 i ! ! 1 1 I ! 1 ! ! 1 1 I I ! 1 1 ! 1 i ! ! ! 1 1 1 1 ! 1 1 ! 1 ' 1 ! ! 1 ! 1 Pipe 1 Future Scope (After Phase 1) Ss =} [wv] Ss 2 Qg = Data lake & dataset Sensitive-data protection Protected storage Automatic model selection More connectors & file types Distributed fine-tuning version store User interface / dashboard Large-scale infrastructure RM/E! storage; sking pre: Full UI beyond the simple API Katka, Sj Kul",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1On4lj9nLgwt8NhvH2Ld1-z63mzLLieFk",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497221.711",
+      "date_modified": "1794495215.443",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "01_Developer_Architecture_Document_HLD.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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",
+    "is_continuation": true
+  }
+}

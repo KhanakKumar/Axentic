@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "3b285885314dc72185c750f7ca2bb269",
+  "text": "2.5 Training\n\n* One base model, set manually in models.yaml.\n\n*\n\ntraining_rules.yaml turns dataset statistics, hardware details and base-model metadata into a training config. The YAML is schema-validated before any GPU time is used and stored with software versions in the pipeline run.\n\nÂ¢ LoRA or QLoRA via LLaMA-Factory or Unsloth. Checkpoints are saved at defined steps; the adapter stores LORA rank, alpha and configuration. The result is saved as an adapter or a merged model.\n\nAxentic Labs | Sovereign AI | Backend Technical Design Document\n\nPage 1\n\n2.6 Evaluation, promotion and serving\n\n* Held-out test set metrics: perplexity, ROUGE-L, BLEU, BERTScore, plus exact match and F1 for QA. A locally hosted judge from a different model family scores relevance, faithfulness, completeness, clarity and safety against a written rubric.\n\nÂ¢ Safety checks: leakage probes for memorized or masked content and a residual-PIl scan of outputs.\n\nÂ¢ Frontier benchmark: the fine-tuned model and frontier models answer the same prompts, scored by the same judge, on sanitized or synthetic data only.\n\nÂ¢ Models that meet the pre-defined success criterion are promoted and registered with lineage. Rollback to a previous model version must be possible (FR-15).\n\nÂ¢ Serving: promoted model on a local inference server (vLLM or Ollama) behind a simple API (FastAPI in the project plan) with authentication, two roles and audit events.",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1tBNovXCpW_otKxYOlwBDX_45BnpycTgs",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497220.79",
+      "date_modified": "1794495215.472",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "02_Developer_Backend_Technical_Design_Document.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

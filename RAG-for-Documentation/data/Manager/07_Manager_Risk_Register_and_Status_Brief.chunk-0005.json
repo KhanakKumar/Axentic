@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "ed5c37b60ca86f21c4fae52b2cb1efd8",
+  "text": "3. Open decisions and inconsistencies\n\nOwners and dates are left blank on purpose; the sources do not assign them.\n\nDecision What the sources say Owner Needed before Persistence and SQLite and local files proposed; final choice is TBD in the SRS Backend design storage freeze Example-generation, vLLM, Ollama or Distilabel is TBD; LLaMA-Factory or Unsloth Dataset judge and training not fixed preparation work stack Web interface in Phase TDD lists a UI as a non-goal; SRS requires a simple web Frontend work 1 interface or API starts PII protection in Phase Future scope in the TDD, yet a PII re-scan and residual-PII Dataset validation 1 scan appear in the Phase 1 design design Performance targets NFR-02 targets and the margin against frontier baselines are First experiment and success margin TBD comparison GPU hardware Model, memory and count not specified; set after the First training run base-model comparison Report title and Certificate page names a different title (multi-agent financial Final submission content intelligence, hybrid RAG, knowledge graph); a stray paragraph in the report discusses financial agents and RAG. Both look left over from an earlier topic",
+  "metadata": {
+    "data_source": {
+      "version": "6",
+      "record_locator": {
+        "file_id": "1AOkpAYj3t4XQvH-p-GrfEglWgEUkzugO",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.176",
+      "date_modified": "1796754997.316",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "07_Manager_Risk_Register_and_Status_Brief.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:06:37",
+    "page_number": 2,
+    "orig_elements": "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"
+  }
+}

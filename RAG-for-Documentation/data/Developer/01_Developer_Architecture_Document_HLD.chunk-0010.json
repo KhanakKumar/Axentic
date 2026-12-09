@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "80e7be418c2f0e078b36e4560fa53e35",
+  "text": "1, CONFIGURATION AND ORCHESTRATION Schamal wn YAML Configuration + CLI Validation Data Engineer / ML Engineer y Pipeline Orchestrator y Run State and da csspenenssntntestsetntnststetstistseistneistieiststseistsitstieetsiseseintneesesents Logging 2. DATA PROCESSING PIPELINE. Data Ingestion Extraction / OCR | Cleaning ee 2 a Transformation Â£ Rejected records Validation and Splitting }----- ena frconseore J Tokenization Validation failures i 4, MODEL TRAINING AND EVALUATION Open-Weight Base Model LoRA / QLOoRA Training Checkpoints and Adapters 3. BATA AND METADAI A STORAGE Quarantine v v Intermediate SQLite Data Data Metadata Data Validated Datasets Model Evaluation 5. OUTPUTS ; ; Model and Dataset Pipeline and Data Quality Evaluation Metrics â€˜Artifacts Reports F\n\nFigure 3: Layered system architecture (Preliminary Report, Figure 5.1)\n\n6. Security boundary and cross-cutting concerns\n\nÂ¢ Authentication: OAuth 2.0 with a read-only service account for Drive; API users authenticated by token with two roles (administrator, user).\n\nÂ¢ Transport and secrets: HTTPS/TLS for external calls; credentials kept out of source control, logs, datasets and reports.\n\n* Access control: dataset versions are readable by administrators only; unauthenticated API requests are rejected.\n\nÂ¢ External models: frontier-model APIs are used only for benchmarking, and only with sanitized or synthetic evaluation data.",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1On4lj9nLgwt8NhvH2Ld1-z63mzLLieFk",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497221.711",
+      "date_modified": "1794495215.443",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "01_Developer_Architecture_Document_HLD.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 3,
+    "orig_elements": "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"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "40dc471d068bbc7ac71ad4215ba1dea8",
+  "text": "DEVELOPER DOCUMENT\n\nArchitecture Document (HLD)\n\nHigh-level system architecture for developers: components, data flow, boundaries and technology choices\n\nProject: Sovereign AI, secure enterprise LLM fine-tuning (SovereignGuard PoC) | Version 1.0 | 12 Nov 2026 Derived from: SovereignGuard Technical Design Document v3 and the Sovereign AI Preliminary Project Report (05.10.2026)\n\n1. Purpose and scope\n\nThis document gives developers one high-level view of how Sovereign AI is structured: its components, how data moves between them, and the boundaries the design must respect. It covers Phase 1, a proof of concept with one data source (Google Drive), two file types (PDF, DOCX) and one fine-tuning path (LoRA or QLoRA on one open-weight model). Detailed design lives in the Backend and Frontend Technical Design Documents.",
+  "metadata": {
+    "data_source": {
+      "version": "7",
+      "record_locator": {
+        "file_id": "1On4lj9nLgwt8NhvH2Ld1-z63mzLLieFk",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497221.711",
+      "date_modified": "1794495215.443",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "12520206735569632756"
+            ],
+            "user_emails": [
+              "kumarkhanak05@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Developer",
+    "filename": "01_Developer_Architecture_Document_HLD.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-11-12T20:23:35",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}

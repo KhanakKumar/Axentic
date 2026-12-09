@@ -1,0 +1,68 @@
+{
+  "type": "CompositeElement",
+  "element_id": "281a4f08a2dd8a9a642ac368d88e4231",
+  "text": "Axentic Labs | Sovereign AI | Risk Register and Status Brief\n\nPage 1\n\nID Risk Likelihoo Impact Mitigation and monitoring d R8 Scope and schedule slip Not rated Not Review milestones regularly; defer optional components rated when core experiments are at risk R9 Document licensing or permitted Not rated Not Check licensing before integration; benchmark on sanitized use not cleared; frontier API cost or rated or synthetic data; budget API calls usage limits R10 Connector dependency: the Not rated Not Make a build-versus-depend decision for the connector open-source Unstructured Ingest rated layer; pin versions; keep the processing library separate library is no longer actively updated (project notes)",
+  "metadata": {
+    "data_source": {
+      "version": "6",
+      "record_locator": {
+        "file_id": "1AOkpAYj3t4XQvH-p-GrfEglWgEUkzugO",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.176",
+      "date_modified": "1796754997.316",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "07_Manager_Risk_Register_and_Status_Brief.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:06:37",
+    "page_number": 1,
+    "orig_elements": "eJztV9ty2zYQ/RUMn9qZiALvhP0SN5fGk4sd25m0Y2U4ELiiEFEEA4C2FTf/3gUoOXabPnQySWZaP0lYYBd79nIWPL8OoIU1dLaSdbBHgrmg5QIY4wyKlPKYsTyFYpEXpSizgqfBAxKswfKaW47nrwOhlK5lxy0Yv275Rg22WoJslhYlKWUJ6mzFl7K2S5TGJUtR2ivZWad3fh6xNERRwvIspO8ekJ0gpbQImRfENA6zL0m2SigKzMZYWDskx/IK2tOeCwg+4YZzuDJq0Lh2fuIaKqEBfzzwqGBpyoo4ZmFU5MGoAdVa1XIhb47kRZYyVoRJ5I/0oNfSGKk6U20jcn4doNHa39FoNfQennNtMKArWHPZelGwWvKOr1bDmuuEUvqwcVuhUGtn2YvHEzS7uzV0xupB2EFDPcGw20n0kF9hCqXwy1DyddjgZRdSABdCDZ31ujsnxuspY1EcJ1kep2mS52W0xRTFGYaV5kWSZTnLk7jIRnlasCwviixJkyhjtKQsC959wtheB0PvgvX/wlxj43wl5rvO/dNl7pQGgW1WtUpwq/RYwFpewLZro/nz5OjDZNV/ePT27PEBPJtn6sXRqjt5zfNXT58ePnVgFrK9OX9wtOoPfn+f2PS31xfPJv3kV7140rRvmydvVh+H5si3zAV6hqXtFPKxhxCwsCiqRMuNqXqt5rhLwxSDxnZX1BK9RS83TvHR3mz2xkGczZ77OJDnLhCzWSi4WMJsdjuzs5nsGszmbFary65VHCWNUo0z6tDOZi/RRAN6B6fja5eBgBbVdqc6kWZVnUAjkQd0xbu6OrXcDqb6RUtYhH292CnbTe+Ved+3EuOKuKbbbWkquLKaiy05oIcQeBbrmgGvGRMGXeNTiLGwd4gCaymfRPGEsjNK92i+lxSeLVCz6ob1HFwGIy/Rn6k3FpAXnNUMOMNKiOeRSBKWZPMiy+KojHwKLPrlDh+MxU9e8Lkhf5BThclCyu3IwSEuXRDILggEg0DGIBAfBOfLDvwrrjVCv4AzZ9gX9t2BwGkOybzOsrIs63xeJzGFRbzgdcqSPKnzbzYQ4qyMwnxL7qmj+50EB0Aell5SUBrSL0m2Wvcj4X4k3I+EHzESkjim0f1I+I4j4RhtkehfkXvJSx4vijItBUeeywSLUoizfJ4XMY9o/O3IHfkaD8YRDQtP2+OapfH4so/z8fX/N8GocU/r97R+T+s/gtZZQpP0v0Tra8fAPfc8hRimHsL0NoLpYyUGR5pmeqzVe0RsprvnN762b8Oa3qneEeL0ZmxU/jKMj+XzFibxJAnf9833Gi7xVw2Xw8fjR8ULuYJWLpUih2tkXEteSisbH1L/nbFWncSKQOikJiclORWqB79jsAjqoQViWtmTV8oS7RjZ/zuBCwmXZI25MlZ1YIiGZmi5bjf7pIYFfsSo3t3BW4Lt1OMRTMfWwOUSOpRqIHCFNC19qggiJRzv8F9CjOxySLAAoDPOP6WJZ3W78+KzP4+WIFa3js5h4ezj+IJGe7D7KOvE0tEYQeiGI2z5EdWxy0mHJkQL6EK9TxZaYakggoPjQ3TTWHfxeBX+MZvOLsGVkpsqaHWoG7DjWd62Bu25sd5K9NOQk4iSR6rrfNdhYHroanRjs0fQyF8wvOQrjAAalG09cQ0+mMmogYpCun4niMprihubmK1uMg5P8uZWMZNDX8xb+zjfQe+TXnZkSx1mn6wAem8NyUKA8YFr5VxzvSEGsPRQ9UYgDUaJtAqt4geqcI+UdkPG6VKTn/qx0Vwkwfx8+01z5non+PTuT6lskAA="
+  }
+}

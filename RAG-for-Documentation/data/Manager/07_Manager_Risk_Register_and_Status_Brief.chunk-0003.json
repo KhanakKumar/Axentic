@@ -1,0 +1,68 @@
+{
+  "type": "Table",
+  "element_id": "384bde9457bf59afa9fdc5b65adf8862",
+  "text": "ID Risk Likelihoo Impact Mitigation and monitoring d R1 Poor-quality or ungrounded training High High Generate examples with a local model; groundedness examples can teach wrong facts checks, deduplication, length filters; monitor quarantine rate and block gains over baselines R2 Fine-tuned model fails to outperform Medium High Define baselines and a success margin in advance; report frontier baselines all tasks, including failures R3 Insufficient or contaminated Medium High Held-out set never used for tuning; calibrate the LLM judge evaluation data overstates or hides on human-labeled samples real performance R4 Overfitting, forgetting or unstable Medium Medium Validation-based checkpointing and early stopping; pre-flight training wastes runs or reduces checks; test general ability general ability R5 Insufficient GPU compute or Medium High Use QLoRA and smaller base models; estimate memory memory limits models and before each run; GPU-hour budget; prioritize high-value experiment count runs R6 Poor extraction of tables or scanned Medium Medium High-resolution parsing for tables, OCR for scans; keep PDFs produces broken chunks tables atomic; inspect samples R7 Security and privacy: credential Not rated Not Run inside the enterprise environment with trusted users leaks, unapproved data rated and approved data; credentials outside source control and logs",
+  "metadata": {
+    "last_modified": "2026-12-09T00:06:37",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "page_number": 1,
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "07_Manager_Risk_Register_and_Status_Brief.pdf",
+    "data_source": {
+      "version": "6",
+      "record_locator": {
+        "file_id": "1AOkpAYj3t4XQvH-p-GrfEglWgEUkzugO",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.176",
+      "date_modified": "1796754997.316",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "12520206735569632756",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "kumarkhanak05@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "orig_elements": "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"
+  }
+}

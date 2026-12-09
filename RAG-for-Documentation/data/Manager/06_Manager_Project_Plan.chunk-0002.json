@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "6cae6cf9071a9776647e6dc0b8c495fa",
+  "text": "2. Work packages and effort\n\n# Work package Effort (perso Primary output n-days) 1 Literature review and research plan 8 Research questions, hypotheses, experiment plan 2 Evaluation framework and frontier baseline 14 Held-out gold test set, metrics, calibrated judge, baseline scores 3 Base-model comparison 6 Candidate open-weight models compared under identical conditions 4 Fine-tuning method experiments 16 LoRA vs QLoRA, rank, target modules, learning rate, epochs, sequence length, data scale 5 Repeatability validation 8 Results on multiple datasets and tasks, success rate vs frontier baselines 6 Error analysis and iterative improvement 10 Failure categories, targeted data and config fixes, re-run results 7 Efficiency and cost measurement 6 Training time, GPU memory, inference latency, cost comparison 8 Ingestion and orchestration 6 Google Drive connector, incremental sync, trigger policy 9 Document processing 8 PDF and DOCX extraction, structure-aware chunking, deduplication 10 API, access control and audit logging 6 FastAPI service, basic roles, audit events, lineage records 11 Documentation and final review 8 Report, diagrams, demonstration Total 96 About 32 person-days per team member (3 members)",
+  "metadata": {
+    "data_source": {
+      "version": "5",
+      "record_locator": {
+        "file_id": "1ZzfK9sRCVLBhxjElR-18dz-e7vZ-Z1j4",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.586",
+      "date_modified": "1796754785.611",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "06_Manager_Project_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:03:05",
+    "page_number": 1,
+    "orig_elements": "eJztVltv2zYU/isH2ksLWLJulqw8Nc2lC5qtaZauQ+NCoCVKZiyJKkk5cYP+951D2VmydQ/DsAEF+mTxkOfyfefwo6/vHd7wlncmF6VzAE4Zh6yqinCZ8jlnaRlEPotKP/bLdOazlDkTcFpuWMkMw/P3TiGlKkXHDNd23bCtHEy+4qJeGbTEfhahz858K0qzQms4z2K09lJ0hvyur4Ms9tAUhLPECz9O4MEQhZHnkyGbz73Z1wyjC1ocvdWGt4TjQtzx5peeFdz5ghtUbq7loHBNVeKa54Xi+GNhB2kWx1kahpk3myfO6MHzVpaiEg9HknQWp/OZlwQBHem5aoXWQnY63/Fxfe9g0NLmqJUceguOShs0VzlvmWisyVmvWMfW66FlKvJ9/0VNW14hW4o8dNqooTCD4qWLzBo3eMHusEuisEtPsNarMeJGFJwVhRw6Y333mcYcfpYFYRjNkjCOoySZB1FgsQVxms2SNJ1FcRTMMn/uZzPn4xck6t4ZekL+DQMocaD/JYCnRfxdMjqleIHjnzeyYEaqcbSU2PDdbQqWr6M3n9x1/+no/dXxIf9xOZPnb9bd5VuW/Hx6enZKYCrRPJz/8Ll6nenLo1/PX67ubk6aSzeYl59dnm4+uB+Cm9gO8wYrw6Ejh9k43Qi4MGjKi4ZpnfdKLnHX99IsCpN9ilJgtVjllhyPDhaLdwRxsXhteYDXRMRi4RWsWPHF4nEHFwvR1di1xaKUt10jGVpqKWsKSmgXi58wRM3VHk7HWuqA4yf5bie/UPIG0+cXDeu8vqz2R822t0dZ3zcCWUQU09220Dm/M4oVu0uK9XDHaklXDxh0bA/vatswRG6eXNjQDxM3CF0/u/L9Az868Gf21qJn3g3tklO/AuLPYBrr4cF7qdaAsrGm+MC6EnhVSWXIc1/qlTCNlZU/i+ecB1lWceZHQVwFy4wlOFfxLAzKYJnGUfYfimfmhSSNceolo3haQ5iGvheTIUyyxPO/Ztk5fZfP7/L5XT6fymcWB/P425XPlpSuZ1YzsOKpLXj6uN7psSwGEjA93SXQ08NxzuDwDB6DmD6ZyRHQ9EGec5sM2TBs2XA3cAPvpq//NxG3FvUP/sU+Vv0fnog+nFi9h2coT1rChUJkaguov/1goHNLttXPIYBzYbhixAYovhH81j4WimvOVLGCHvHBHC73608D8kVSN4HVtpdmhRv4ze8wjaAOjB4hnGxYM9g+QqVwDm6pNgpdKYl94QqWTPNGdByCGH7kTelibVDLpgSSBtDcTABfGSUKTFCwRiwV6TTcDGXNJ3+4a7x7+MZF8BItLpLOG8Dri0QKjdkTOMK0guQMZM8799a+SmAP6t1JDDt0JRYlSjs1jEKgl4UKMZxiItcMHc4L1bSS5SPIGoIEzuXlIWw0vKWPCSjWrSdgmKq5TTU0RFODJNoYhARZ62WxQrPmSGtXcNzvarOaAD0jiIs1HGbIfY8PFFuKRpgtIK2EhXi1bRkazI+LFj9Ejw7ki9yNjz5+rinBUBRca5uWivxLDzTSdKKUVOjFmq0Wo/s4G3i1QbSoJhv7JwECH05RI2lk8KbyWipB4EawyKStntyRwkrUUOEjjPuKu2roaLRszSlNqCgEAt/uTmPXW840BrZ5ErhSTFi+DBI9gVcX7/BAi9o1AdFVXI2kYQ0YYzIGeNT5OZzZ601cUQKJA4xLNbKXwCurXXBM2kW1dlYXKXQxVoBToLddgdCUqFG9oJcoTlvIYK83gKwQs1TjHC6OT22i4zdHv8FOLTAV8r9XHJfdMqJtNXRr9MFO83J4UDxi9vDibAJsbBfWZJRsbEw24DRCI+uaciXYAW3wLOweT3sfUO3wOHE9nuYbmk4cO+wwScL4TOG4Bg8A2AM7Ff5/a/YaQKPVo3xggYLVeH81ldrK7oG+K0n0ZAkcLuneRiFYoRmFhb7xFrOW2oXaBs+i3Zd+/uQfKKms8+Xj7xdLIw8="
+  }
+}

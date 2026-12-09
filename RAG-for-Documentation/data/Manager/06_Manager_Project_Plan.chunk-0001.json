@@ -1,0 +1,64 @@
+{
+  "type": "CompositeElement",
+  "element_id": "98cd63ebc4c3bf7fb6cd4001de5de3cb",
+  "text": "MANAGER DOCUMENT\n\nProject Plan\n\nWork packages, effort, dependencies, schedule, team organization and re-planning rules\n\nProject: Sovereign AI, secure enterprise LLM fine-tuning (SovereignGuard PoC) | Version 1.0 | 12 Nov 2026 Derived from: SovereignGuard Technical Design Document v3 and the Sovereign AI Preliminary Project Report (05.10.2026)\n\n1. Approach\n\nAn iterative and incremental model is used because experiment results cannot be predicted in advance. The project moves through requirements and the research plan, an evaluation framework with frontier baselines, a minimal end-to-end pipeline, base-model comparison and fine-tuning experiments, error analysis, repeatability validation, and documentation. The held-out test set is fixed before experiments begin so results stay comparable across iterations. This is a planning recommendation; no SDLC model is mandated.",
+  "metadata": {
+    "data_source": {
+      "version": "5",
+      "record_locator": {
+        "file_id": "1ZzfK9sRCVLBhxjElR-18dz-e7vZ-Z1j4",
+        "drive_id": "1bK3Oq-kpqCWTDAeHb5oLOknRQa6NFFIF"
+      },
+      "date_created": "1794497229.586",
+      "date_modified": "1796754785.611",
+      "permissions_data": [
+        {
+          "read": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "update": {
+            "users": [
+              "09912235624436681316",
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com",
+              "unstructured-test-1@axentic-test.iam.gserviceaccount.com"
+            ],
+            "groups": []
+          }
+        },
+        {
+          "delete": {
+            "users": [
+              "14795677534315908095"
+            ],
+            "user_emails": [
+              "khanakkumar3000@gmail.com"
+            ],
+            "groups": []
+          }
+        }
+      ]
+    },
+    "file_directory": "C:\\Users\\Khanak Kumar\\.cache\\unstructured\\ingest\\download\\google_drive\\Manager",
+    "filename": "06_Manager_Project_Plan.pdf",
+    "filetype": "application/pdf",
+    "languages": [
+      "eng"
+    ],
+    "last_modified": "2026-12-09T00:03:05",
+    "page_number": 1,
+    "orig_elements": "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"
+  }
+}
