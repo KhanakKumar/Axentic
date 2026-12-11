@@ -150,6 +150,20 @@ def cmd_chat(_args) -> int:
 
 # -------------------------------------------------------------- ingest -------
 def cmd_ingest(args) -> int:
+    import sync_changes
+
+    try:
+        change_stats = sync_changes.run()
+        if change_stats["deleted"] or change_stats["permissions_updated"]:
+            print(
+                "Applied Drive changes: "
+                f"{change_stats['deleted']} chunk(s) deleted, "
+                f"{change_stats['permissions_updated']} chunk(s) permissions updated."
+            )
+    except Exception as exc:
+        print(f"{RED}Could not apply Drive changes: {exc}{RESET}")
+        return 1
+
     if not _need_key():
         return 1
     import ingest
@@ -159,6 +173,21 @@ def cmd_ingest(args) -> int:
     print(f"\nDone: {stats['indexed']} indexed ({stats['chunks']} chunks), "
           f"{stats['unchanged']} unchanged, {stats['skipped']} skipped, {stats['removed']} removed.")
     return 0
+
+
+def cmd_sync_changes(_args) -> int:
+    import sync_changes
+
+    try:
+        stats = sync_changes.run()
+        print(
+            f"Drive changes applied: {stats['deleted']} chunk(s) deleted, "
+            f"{stats['permissions_updated']} chunk(s) permissions updated."
+        )
+        return 0
+    except Exception as exc:
+        print(f"{RED}Could not apply Drive changes: {exc}{RESET}")
+        return 1
 
 
 # --------------------------------------------------------------- users -------
@@ -310,6 +339,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("chat", help="interactive chat (default)")
     ing = sub.add_parser("ingest", help="index documents")
     ing.add_argument("--reset", action="store_true", help="wipe the index first")
+    sub.add_parser("sync-changes", help="apply Google Drive deleted/permission changes")
     sub.add_parser("seed-demo", help="create demo users")
     au = sub.add_parser("adduser")
     au.add_argument("username")
@@ -329,6 +359,7 @@ COMMANDS = {
     None: cmd_chat, "chat": cmd_chat, "ingest": cmd_ingest, "seed-demo": cmd_seed_demo,
     "adduser": cmd_adduser, "passwd": cmd_passwd, "deluser": cmd_deluser,
     "listusers": cmd_listusers, "selftest": cmd_selftest, "audit": cmd_audit,
+    "sync-changes": cmd_sync_changes,
 }
 
 if __name__ == "__main__":

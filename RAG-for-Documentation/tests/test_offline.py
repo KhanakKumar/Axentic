@@ -12,6 +12,7 @@ import auth          # noqa: E402
 import config        # noqa: E402
 import ingest        # noqa: E402
 import permissions   # noqa: E402
+import sync_changes  # noqa: E402
 
 U = auth.User
 
@@ -191,6 +192,92 @@ class FilterTests(unittest.TestCase):
                         "groups": [],
                     }
                 }],
+            )
+
+
+class DriveChangeSyncTests(unittest.TestCase):
+    def test_deleted_and_permission_changed_chunks_are_processed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data_path = root / "data"
+            data_path.mkdir()
+
+            deleted = data_path / "deleted.chunk-0001.json"
+            deleted.write_text(json.dumps({
+                "file_id": "deleted-file",
+                "metadata": {"data_source": {"record_locator": {"file_id": "deleted-file"}}},
+            }))
+            changed = data_path / "changed.chunk-0001.json"
+            changed.write_text(json.dumps({
+                "file_id": "changed-file",
+                "metadata": {
+                    "data_source": {
+                        "record_locator": {"file_id": "changed-file"},
+                        "permissions_data": [],
+                    }
+                },
+            }))
+
+            report_path = root / "page_token_changes.txt"
+            report_path.write_text(
+                "Changed Permissions:\n"
+                "- changed-file\n\n"
+                "Deleted:\n"
+                "- deleted-file\n",
+                encoding="utf-8",
+            )
+            state_path = root / "page_token.json"
+            state_path.write_text(json.dumps({
+                "files": {
+                    "changed-file": {
+                        "permissions": [
+                            {
+                                "id": "permission-1",
+                                "type": "user",
+                                "emailAddress": "User@example.com",
+                                "role": "writer",
+                            }
+                        ]
+                    }
+                }
+            }))
+
+            stats = sync_changes.process_change_report(
+                report_path, state_path, data_path
+            )
+
+            self.assertEqual(stats, {
+                "deleted": 1,
+                "permissions_updated": 1,
+            })
+            self.assertFalse(deleted.exists())
+            updated = json.loads(changed.read_text(encoding="utf-8"))
+            permissions_data = updated["metadata"]["data_source"]["permissions_data"]
+            self.assertEqual(
+                permissions_data,
+                [
+                    {
+                        "read": {
+                            "users": ["permission-1"],
+                            "user_emails": ["user@example.com"],
+                            "groups": [],
+                        }
+                    },
+                    {
+                        "update": {
+                            "users": ["permission-1"],
+                            "user_emails": ["user@example.com"],
+                            "groups": [],
+                        }
+                    },
+                    {
+                        "delete": {
+                            "users": [],
+                            "user_emails": [],
+                            "groups": [],
+                        }
+                    },
+                ],
             )
 
 

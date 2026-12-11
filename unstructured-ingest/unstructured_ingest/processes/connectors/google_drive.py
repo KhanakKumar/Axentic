@@ -484,7 +484,7 @@ class GoogleDriveIndexer(Indexer):
             f"{self.index_config.state_file.stem}_changes.txt"
         )
         report = []
-        for section in ("created", "changed permissions", "deleted"):
+        for section in ("changed permissions", "deleted"):
             report.append(f"{section.title()}:")
             report.extend(f"- {name}" for name in changes[section])
             if not changes[section]:
@@ -856,7 +856,7 @@ class GoogleDriveIndexer(Indexer):
                 changes_by_file_id[file_id] = change
 
         previous_files = state["files"]
-        report = {"created": [], "changed permissions": [], "deleted": []}
+        report = {"changed permissions": [], "deleted": []}
         new_files = []
         with self.connection_config.get_client() as files_client:
             for file_id, change in changes_by_file_id.items():
@@ -865,7 +865,7 @@ class GoogleDriveIndexer(Indexer):
 
                 if change.get("removed") or file_record.get("trashed"):
                     if previous:
-                        report["deleted"].append(previous["name"])
+                        report["deleted"].append(file_id)
                         previous_files.pop(file_id)
                     continue
                 if not file_record:
@@ -874,9 +874,7 @@ class GoogleDriveIndexer(Indexer):
                 if previous:
                     permissions = self._canonical_permissions(file_record.get("permissions"))
                     if permissions != previous["permissions"]:
-                        report["changed permissions"].append(
-                            file_record.get("name") or previous["name"]
-                        )
+                        report["changed permissions"].append(file_id)
                     previous_files[file_id] = {
                         "name": file_record.get("name") or previous["name"],
                         "permissions": permissions,
@@ -898,7 +896,6 @@ class GoogleDriveIndexer(Indexer):
                     continue
                 new_files.append(new_file)
                 previous_files[file_id] = self._snapshot_file(new_file)
-                report["created"].append(new_file.source_identifiers.filename)
 
         state["pageToken"] = new_start_token
         self._write_changes_report(report)

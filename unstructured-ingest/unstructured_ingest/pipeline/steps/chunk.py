@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional, TypedDict
 
+from unstructured_ingest.data_types.file_data import file_data_from_file
 from unstructured_ingest.logger import logger
 from unstructured_ingest.pipeline.interfaces import PipelineStep
 from unstructured_ingest.processes.chunker import Chunker
@@ -53,6 +54,9 @@ class ChunkStep(PipelineStep):
                 chunked_content_raw = await fn(**fn_kwargs)
         else:
             chunked_content_raw = await fn(**fn_kwargs)
+        file_data = file_data_from_file(path=file_data_path)
+        for chunk in chunked_content_raw:
+            chunk["file_id"] = file_data.identifier
         self._save_output(
             output_filepath=str(output_filepath),
             chunked_content=chunked_content_raw,
