@@ -190,6 +190,36 @@ def cmd_sync_changes(_args) -> int:
         return 1
 
 
+def cmd_refresh(_args) -> int:
+    import orchestrator
+
+    try:
+        result = orchestrator.run()
+    except Exception as exc:
+        print(f"{RED}Refresh failed: {exc}{RESET}")
+        return 1
+
+    changes = result["changes"]
+    if changes["deleted"] or changes["permissions_updated"]:
+        print(
+            "Applied Drive changes: "
+            f"{changes['deleted']} chunk(s) deleted, "
+            f"{changes['permissions_updated']} chunk(s) permissions updated."
+        )
+
+    stats = result["index_stats"]
+    if stats is None:
+        print("No changes detected; skipped RAG indexing.")
+        return 0
+
+    print(
+        f"RAG index updated: {stats['indexed']} indexed ({stats['chunks']} chunks), "
+        f"{stats['unchanged']} unchanged, {stats['skipped']} skipped, "
+        f"{stats['removed']} removed."
+    )
+    return 0
+
+
 # --------------------------------------------------------------- users -------
 DEMO_USERS = [
     ("alice", "manager", "*"),
@@ -340,6 +370,10 @@ def build_parser() -> argparse.ArgumentParser:
     ing = sub.add_parser("ingest", help="index documents")
     ing.add_argument("--reset", action="store_true", help="wipe the index first")
     sub.add_parser("sync-changes", help="apply Google Drive deleted/permission changes")
+    sub.add_parser(
+        "refresh",
+        help="run Google Drive ingestion and reindex RAG only when documents changed",
+    )
     sub.add_parser("seed-demo", help="create demo users")
     au = sub.add_parser("adduser")
     au.add_argument("username")
@@ -359,7 +393,7 @@ COMMANDS = {
     None: cmd_chat, "chat": cmd_chat, "ingest": cmd_ingest, "seed-demo": cmd_seed_demo,
     "adduser": cmd_adduser, "passwd": cmd_passwd, "deluser": cmd_deluser,
     "listusers": cmd_listusers, "selftest": cmd_selftest, "audit": cmd_audit,
-    "sync-changes": cmd_sync_changes,
+    "sync-changes": cmd_sync_changes, "refresh": cmd_refresh,
 }
 
 if __name__ == "__main__":

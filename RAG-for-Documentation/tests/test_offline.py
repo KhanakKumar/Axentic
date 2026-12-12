@@ -1,4 +1,5 @@
 """Offline tests (no network / no API key needed):  python -m unittest discover -s tests -v"""
+import hashlib
 import json
 import sys
 import tempfile
@@ -11,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import auth          # noqa: E402
 import config        # noqa: E402
 import ingest        # noqa: E402
+import orchestrator  # noqa: E402
 import permissions   # noqa: E402
 import sync_changes  # noqa: E402
 
@@ -279,6 +281,115 @@ class DriveChangeSyncTests(unittest.TestCase):
                     },
                 ],
             )
+
+
+class ReindexCheckTests(unittest.TestCase):
+    def setUp(self):
+        self._data_path = config.DATA_PATH
+        self._manifest_path = config.MANIFEST_PATH
+        self._require_permission_metadata = config.REQUIRE_PERMISSION_METADATA
+        self._tmp = tempfile.TemporaryDirectory()
+        root = Path(self._tmp.name)
+        config.DATA_PATH = root / "data"
+        config.DATA_PATH.mkdir()
+        config.MANIFEST_PATH = root / "manifest.json"
+        config.REQUIRE_PERMISSION_METADATA = False
+
+    def tearDown(self):
+        config.DATA_PATH = self._data_path
+        config.MANIFEST_PATH = self._manifest_path
+        config.REQUIRE_PERMISSION_METADATA = self._require_permission_metadata
+        self._tmp.cleanup()
+
+    def test_manifest_detects_new_changed_and_unchanged_documents(self):
+        document = config.DATA_PATH / "developer" / "report.md"
+        document.parent.mkdir()
+        document.write_text("# Report\nOriginal content", encoding="utf-8")
+        self.assertTrue(ingest.needs_reindex())
+
+        policy = permissions.resolve_policy("developer", {})
+        digest = hashlib.sha256(
+            document.read_bytes() + json.dumps(policy, sort_keys=True).encode()
+        ).hexdigest()
+        config.MANIFEST_PATH.write_text(
+            json.dumps({"developer/report.md": digest}), encoding="utf-8"
+        )
+        self.assertFalse(ingest.needs_reindex())
+
+        document.write_text("# Report\nUpdated content", encoding="utf-8")
+        self.assertTrue(ingest.needs_reindex())
+
+    def test_unindexable_empty_document_does_not_trigger_reindex(self):
+        document = config.DATA_PATH / "developer" / "empty.md"
+        document.parent.mkdir()
+        document.write_text("   \n", encoding="utf-8")
+        config.MANIFEST_PATH.write_text("{}", encoding="utf-8")
+
+        self.assertFalse(ingest.needs_reindex())
+
+
+class OrchestrationTests(unittest.TestCase):
+    def test_ingestion_runs_google_drive_pipeline_with_rag_output(self):
+        with (
+            patch.dict("os.environ", {"UNSTRUCTURED_INGEST_PYTHON": "test-python"}),
+            patch("orchestrator.subprocess.run") as process,
+        ):
+            orchestrator.run_ingestion()
+
+        args, kwargs = process.call_args
+        ingest_dir = config.BASE_DIR.parent / "unstructured-ingest"
+        self.assertEqual(args[0][0], "test-python")
+        self.assertEqual(
+            args[0][1],
+            str(ingest_dir / "examples" / "google_drive.py"),
+        )
+        self.assertEqual(kwargs["cwd"], ingest_dir)
+        self.assertEqual(kwargs["env"]["RAG_DATA_PATH"], str(config.DATA_PATH))
+        self.assertTrue(kwargs["check"])
+
+    def test_refresh_skips_indexing_when_manifest_is_current(self):
+        events = []
+        with (
+            patch("orchestrator.run_ingestion", side_effect=lambda: events.append("ingest")),
+            patch(
+                "sync_changes.run",
+                side_effect=lambda: events.append("sync") or {
+                    "deleted": 0,
+                    "permissions_updated": 0,
+                },
+            ),
+            patch(
+                "ingest.needs_reindex",
+                side_effect=lambda: events.append("check") or False,
+            ),
+            patch("ingest.run") as reindex,
+        ):
+            result = orchestrator.run()
+
+        self.assertEqual(events, ["ingest", "sync", "check"])
+        self.assertIsNone(result["index_stats"])
+        reindex.assert_not_called()
+
+    def test_refresh_reindexes_after_ingestion_and_sync(self):
+        events = []
+        stats = {"indexed": 1, "chunks": 2, "unchanged": 0, "skipped": 0, "removed": 0}
+        with (
+            patch("orchestrator.run_ingestion", side_effect=lambda: events.append("ingest")),
+            patch(
+                "sync_changes.run",
+                side_effect=lambda: events.append("sync") or {
+                    "deleted": 0,
+                    "permissions_updated": 0,
+                },
+            ),
+            patch("ingest.needs_reindex", return_value=True),
+            patch("ingest.run", side_effect=lambda: events.append("index") or stats),
+            patch("audit.log"),
+        ):
+            result = orchestrator.run()
+
+        self.assertEqual(events, ["ingest", "sync", "index"])
+        self.assertEqual(result["index_stats"], stats)
 
 
 class AuthTests(unittest.TestCase):

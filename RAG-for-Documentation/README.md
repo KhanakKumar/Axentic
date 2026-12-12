@@ -65,6 +65,7 @@ developers cannot.
 |---|---|
 | `./run.sh` | interactive chat (`/help`, `/docs`, `/sources`, `/whoami`, `/logout`, `/quit`) |
 | `./run.sh ingest [--reset]` | incremental indexing; `--reset` rebuilds from scratch |
+| `python main.py refresh` | run Google Drive ingestion, sync changes, and reindex only when needed |
 | `./run.sh adduser NAME --role developer [--team backend] [--drive-email EMAIL]` | add a user and Drive identity |
 | `./run.sh passwd NAME`, `deluser NAME`, `listusers` | user management |
 | `./run.sh selftest` | adversarial retrieval checks per role |
@@ -75,6 +76,13 @@ developers cannot.
 
 Drop `.md`, `.txt` or `.pdf` files into the matching `data/<folder>/` and run `./run.sh ingest`.
 Changed files are re-embedded, deleted files are purged from the index.
+
+To run the Google Drive ingestion and RAG update as one step, use
+`python main.py refresh`. It uses `unstructured-ingest/.venv` when available;
+set `UNSTRUCTURED_INGEST_PYTHON` to override the Python executable. The ingestion
+script also requires the usual `GOOGLE_DRIVE_SERVICE_KEY` and
+`GOOGLE_DRIVE_DRIVE_ID` environment variables (or
+`GOOGLE_DRIVE_SERVICE_ACCOUNT_KEY_PATH` instead of the service key).
 
 ## Files
 

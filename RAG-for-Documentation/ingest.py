@@ -219,6 +219,56 @@ def save_manifest(manifest: dict) -> None:
     config.MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
 
 
+def needs_reindex() -> bool:
+    """Return whether the current documents differ from the indexed manifest."""
+    manifest = load_manifest()
+    if not config.MANIFEST_PATH.exists():
+        return True
+
+    seen: set[str] = set()
+    for folder, path in discover():
+        rel = path.relative_to(config.DATA_PATH).as_posix()
+        try:
+            body, front = load_document(path)
+            permissions_data = load_permission_metadata(path)
+            policy = (
+                permissions.resolve_metadata_policy(permissions_data)
+                if permissions_data is not None
+                else permissions.resolve_policy(folder, front)
+            )
+        except Exception:
+            return True
+
+        if policy is None:
+            if rel in manifest:
+                return True
+            continue
+        if permissions_data is not None and not (
+            policy.get("allowed_ids") or policy.get("allowed_emails")
+        ):
+            if rel in manifest:
+                return True
+            continue
+        if permissions_data is None and not policy["roles"]:
+            if rel in manifest:
+                return True
+            continue
+
+        if path.suffix.lower() != ".json" and not chunk_text(body):
+            if rel in manifest:
+                return True
+            continue
+
+        seen.add(rel)
+        digest = hashlib.sha256(
+            path.read_bytes() + json.dumps(policy, sort_keys=True).encode()
+        ).hexdigest()
+        if manifest.get(rel) != digest:
+            return True
+
+    return any(rel not in seen for rel in manifest)
+
+
 # -------------------------------------------------------------------- run ----
 def run(reset: bool = False) -> dict:
     import llm
